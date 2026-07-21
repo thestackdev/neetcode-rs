@@ -51,8 +51,6 @@ Output: [5,7,5,7]
 - `1 <= n <= 1000` where `n == nums.length`
 - `1 <= nums[i] <= 1000`
 
-**Approach hint:** Simple simulation — allocate an output array of size `2n` and copy `nums` into both halves, or just concatenate the list with itself.
-
 Solution:
 ```rust
 fn main() {
@@ -93,8 +91,6 @@ Output: [[""],["b"]]
 - `1 <= strs.length <= 10^4`
 - `0 <= strs[i].length <= 100`
 - strings consist of lowercase English letters
-
-**Approach hint:** Use a hashmap keyed by a canonical form of each word — either the sorted characters of the word, or a fixed-size 26-count tuple of letter frequencies — and append each original string to the bucket for its key.
 
 ```
 "eat" -> sorted "aet" ─┐
@@ -149,8 +145,6 @@ Output: false
 - `1 <= nums.length <= 10^5`
 - `-10^9 <= nums[i] <= 10^9`
 
-**Approach hint:** Insert elements into a hash set one at a time; if an element is already present, return true immediately.
-
 Solution:
 ```rust
 use std::collections::HashSet;
@@ -194,8 +188,6 @@ Output: [0,0,1,1,2,5]
 
 - `1 <= nums.length <= 5 * 10^4`
 - `-5 * 10^4 <= nums[i] <= 5 * 10^4`
-
-**Approach hint:** Implement merge sort (divide into halves, sort recursively, merge two sorted halves in linear time) for a guaranteed O(n log n), or quicksort with random pivot selection.
 
 Solution:
 ```rust
@@ -252,8 +244,6 @@ Output: false
 
 - `1 <= s.length, t.length <= 5 * 10^4`
 - lowercase English letters only
-
-**Approach hint:** If lengths differ, immediately return false; otherwise count character frequencies of both strings with a fixed-size array or hashmap and compare, or sort both strings and check equality.
 
 Solution:
 ```rust
@@ -324,8 +314,6 @@ Output: [1,2]
 - `-10^9 <= nums[i] <= 10^9`
 - exactly one solution exists
 
-**Approach hint:** One-pass hashmap — for each element, check whether `target - nums[i]` has already been seen, storing value-to-index pairs as you go.
-
 solution:
 ```rust
 use std::collections::HashMap;
@@ -389,8 +377,6 @@ Explanation: There is no common prefix among the input strings.
 - `1 <= strs.length <= 200`
 - `0 <= strs[i].length <= 200`
 
-**Approach hint:** Treat the first string as a candidate prefix and shrink it character-by-character whenever it fails to match the start of another string; alternatively compare characters column-by-column across all strings simultaneously.
-
 Solution:
 ```rust
 fn solve(strs: Vec<&str>) -> &str {
@@ -451,8 +437,6 @@ Output: k = 5, nums = [0,1,4,0,3,_,_,_] (any order for the first 5)
 - `0 <= nums[i] <= 50`
 - `0 <= val <= 100`
 
-**Approach hint:** Two-pointer overwrite — a write pointer tracks where the next "keep" element should go; scan with a read pointer and copy over any element not equal to `val`.
-
 Solution:
 ```rust
 fn solve(nums: &mut Vec<i32>, k: i32) {
@@ -507,8 +491,6 @@ Output: 2
 
 - `1 <= n <= 5 * 10^4`
 - a majority element is guaranteed to exist
-
-**Approach hint:** Boyer-Moore voting algorithm — maintain a candidate and a counter; increment when you see the candidate, decrement otherwise, and swap candidates when the counter hits zero. Achieves O(n) time and O(1) space.
 
 Solution:
 ```rust
@@ -574,8 +556,6 @@ Output: [0,1,2]
 
 - `1 <= nums.length <= 300`
 - `nums[i]` is 0, 1, or 2
-
-**Approach hint:** Dutch National Flag algorithm — three pointers (`low`, `mid`, `high`) partition the array into three regions in a single pass, swapping elements into place as `mid` scans through.
 
 ```
 [ 0 0 0 | 1 1 1 | ? ? ? | 2 2 2 ]
@@ -652,8 +632,6 @@ Explanation: Removing a key that isn't present is a no-op.
 
 - `0 <= key <= 10^6`
 - at most `10^4` calls total to add/remove/contains
-
-**Approach hint:** Bucket array with chaining — allocate an array of buckets (e.g., linked lists) sized by `key % numBuckets`, and within each bucket do a linear scan for the exact key on add/remove/contains.
 
 Solution:
 ```rust
@@ -743,8 +721,6 @@ Output: [7]
 - `1 <= nums.length <= 10^5`
 - `k` is always valid (`1 <= k <= number of distinct elements`)
 
-**Approach hint:** Bucket sort by frequency — count occurrences with a hashmap, then place each distinct value into a bucket array indexed by its frequency (index range 1..n), and read off the top k from the highest-frequency buckets down. This achieves O(n) time, avoiding a full O(n log n) sort.
-
 Solution:
 ```rust
 use std::collections::HashMap;
@@ -805,8 +781,6 @@ Output: -1
 
 - `0 <= key, value <= 10^6`
 - at most `10^4` calls total
-
-**Approach hint:** Same bucket-array-with-chaining idea as Design HashSet, but each bucket stores key-value pairs instead of bare keys, so `get`/`put`/`remove` scan the bucket's list for a matching key.
 
 Solution:
 ```rust
@@ -904,8 +878,6 @@ Explanation: Even though ":" could be confused with a delimiter, the length-pref
 - `0 <= strs[i].length <= 200`
 - strings may contain any valid characters, including delimiters
 
-**Approach hint:** Length-prefixing — encode each string as `<length>#<string>` concatenated together; decode by reading digits up to `#` to know exactly how many characters to consume next, which sidesteps any ambiguity from special characters inside the strings.
-
 Solution:
 ```rust
 fn encode(strs: Vec<&str>) -> String {
@@ -980,8 +952,6 @@ Explanation: 6+3+2+0 = 11
 - `-10^5 <= matrix[i][j] <= 10^5`
 - up to `10^4` calls to sumRegion
 
-**Approach hint:** Precompute a 2D prefix-sum table once during construction (`O(rows*cols)`), then answer each region-sum query in O(1) using inclusion-exclusion on the four corners of the prefix table.
-
 ```
 prefix[r][c] = sum of all cells (0..r-1, 0..c-1)
 region sum = prefix[r2+1][c2+1] - prefix[r1][c2+1] - prefix[r2+1][c1] + prefix[r1][c1]
@@ -1047,8 +1017,6 @@ Output: [0,0,9,0,0]
 - product of any prefix/suffix fits in a 32-bit integer
 - must run in O(n) time without using division
 
-**Approach hint:** Two passes — build a prefix-products array (product of everything to the left of i) then multiply in a suffix-products sweep from the right, which can be done in O(1) extra space by reusing the output array and a single running suffix variable.
-
 Solution:
 ```rust
 fn main() {
@@ -1078,18 +1046,39 @@ fn main() {
 
 **Problem:** Given a 9x9 Sudoku board (partially filled, with empty cells marked, e.g., by a period), determine whether the currently filled cells satisfy Sudoku rules: each row, each column, and each of the nine 3x3 sub-boxes must contain each digit 1-9 at most once. Empty cells are ignored — you are only validating what's filled in, not solving the puzzle.
 
-**Example 1:**
+
 
 ```
-Input: a 9x9 board where row 0 = [5,3,.,.,7,.,.,.,.], and no digit repeats within any row/col/box
+Example 1
+
+Input: board =
+[["1","2",".",".","3",".",".",".","."],
+ ["4",".",".","5",".",".",".",".","."],
+ [".","9","8",".",".",".",".",".","3"],
+ ["5",".",".",".","6",".",".",".","4"],
+ [".",".",".","8",".","3",".",".","5"],
+ ["7",".",".",".","2",".",".",".","6"],
+ [".",".",".",".",".",".","2",".","."],
+ [".",".",".","4","1","9",".",".","8"],
+ [".",".",".",".","8",".",".","7","9"]]
+
 Output: true
-```
 
-**Example 2:**
 
-```
-Input: same board as Example 1, but with two '8's placed in the same 3x3 top-left box
+Example 2
+
+[["1","2",".",".","3",".",".",".","."],
+ ["4",".",".","5",".",".",".",".","."],
+ [".","9","1",".",".",".",".",".","3"],
+ ["5",".",".",".","6",".",".",".","4"],
+ [".",".",".","8",".","3",".",".","5"],
+ ["7",".",".",".","2",".",".",".","6"],
+ [".",".",".",".",".",".","2",".","."],
+ [".",".",".","4","1","9",".",".","8"],
+ [".",".",".",".","8",".",".","7","9"]]
+
 Output: false
+
 ```
 
 **Constraints:**
@@ -1097,7 +1086,58 @@ Output: false
 - board is always 9x9
 - each cell is a digit 1-9 or an empty marker
 
-**Approach hint:** Single pass over all 81 cells, maintaining three families of hash sets (or boolean arrays) — one per row, one per column, and one per 3x3 box (indexed as `(r/3, c/3)`) — rejecting immediately if a digit is already recorded in the corresponding row/column/box set.
+Solution:
+```rust
+use std::collections::{HashMap, HashSet};
+
+fn main() {
+    let input = [
+        ["1", "2", ".", ".", "3", ".", ".", ".", "."],
+        ["4", ".", ".", "5", ".", ".", ".", ".", "."],
+        [".", "9", "1", ".", ".", ".", ".", ".", "3"],
+        ["5", ".", ".", ".", "6", ".", ".", ".", "4"],
+        [".", ".", ".", "8", ".", "3", ".", ".", "5"],
+        ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
+        [".", ".", ".", ".", ".", ".", "2", ".", "."],
+        [".", ".", ".", "4", "1", "9", ".", ".", "8"],
+        [".", ".", ".", ".", "8", ".", ".", "7", "9"],
+    ];
+
+    let mut row_map = HashSet::new();
+    let mut col_map = HashSet::new();
+    let mut grid_map = HashSet::new();
+    let mut valid_sudoku = true;
+
+    'main: for row in 0..9 {
+        for col in 0..9 {
+            let val = input[row][col];
+            if input[row][col] == "." {
+                continue;
+            }
+
+            let box_key = (row / 3, col / 3, val);
+
+            if row_map.contains(&(row, val))
+                || col_map.contains(&(col, val))
+                || grid_map.contains(&box_key)
+            {
+                valid_sudoku = false;
+                break 'main;
+            }
+
+            row_map.insert((row, val));
+            col_map.insert((col, val));
+            grid_map.insert(box_key);
+        }
+    }
+
+    if valid_sudoku {
+        println!("Valid Sudoku");
+    } else {
+        println!("Not a valid Sudoku");
+    }
+}
+```
 
 ---
 
@@ -1126,7 +1166,34 @@ Explanation: 0 through 8 are all present.
 - `0 <= nums.length <= 10^5`
 - `-10^9 <= nums[i] <= 10^9`
 
-**Approach hint:** Put all values into a hash set, then only start counting a sequence from numbers that are the "start" of a run (i.e., `num - 1` is not in the set); from each such start, keep incrementing and checking membership to measure that run's length. Each number is visited a constant number of times overall, giving O(n).
+Solution:
+```rust
+use std::{cmp::max, collections::HashSet};
+
+fn main() {
+    let nums = vec![0, 3, 7, 2, 5, 8, 4, 6, 0, 1];
+    let mut hashset = HashSet::new();
+    let mut max_consecutive_len = 0;
+
+    for num in &nums {
+        hashset.insert(num);
+    }
+
+    for num in &nums {
+        if let Some(&val) = hashset.get(num) {
+            let mut counter = 1;
+            let mut tmp_val = *val;
+            while let Some(&exists) = hashset.get(&(tmp_val - 1)) {
+                counter += 1;
+                tmp_val -= 1;
+                max_consecutive_len = max(max_consecutive_len, counter);
+            }
+        }
+    }
+
+    println!("{}", max_consecutive_len);
+}
+```
 
 ---
 
@@ -1155,7 +1222,21 @@ Explanation: Buy at 1, sell at 5 (or equivalently capture each daily +1 gain); t
 - `1 <= prices.length <= 3 * 10^4`
 - `0 <= prices[i] <= 10^4`
 
-**Approach hint:** Greedy — sum up every positive day-to-day price difference (`prices[i] - prices[i-1]` whenever it's positive), which is mathematically equivalent to capturing every upward run of the price curve.
+Solution:
+```rust
+fn main() {
+    let prices = [7, 1, 5, 3, 6, 4];
+    let mut profit = 0;
+
+    for i in 1..prices.len() {
+        if prices[i] > prices[i - 1] {
+            profit += prices[i] - prices[i - 1];
+        }
+    }
+
+    println!("profit {profit}");
+}
+```
 
 ---
 
@@ -1183,7 +1264,27 @@ Explanation: n = 2, floor(n/3) = 0, and both elements appear more than 0 times.
 - `1 <= nums.length <= 5 * 10^4`
 - `-10^9 <= nums[i] <= 10^9`
 
-**Approach hint:** Extended Boyer-Moore voting with two candidate slots and two counters (since at most 2 values can exceed the n/3 threshold); after the voting pass, do a second pass to verify each candidate actually occurs more than n/3 times.
+Solution:
+```rust
+use std::collections::{HashMap, HashSet};
+
+fn main() {
+    let nums = [1, 2];
+    let n = nums.len();
+    let mut map: HashMap<i32, i32> = HashMap::new();
+    let mut hashset: HashSet<i32> = HashSet::new();
+
+    for i in 0..n {
+        *map.entry(nums[i]).or_insert(0) += 1;
+
+        if let Some(val) = map.get(&nums[i])
+            && *val > (n / 3) as i32
+        {
+            hashset.insert(nums[i]);
+        }
+    }
+}
+```
 
 ---
 
@@ -1213,7 +1314,33 @@ Explanation: [1,2] and [3] both sum to 3.
 - `-1000 <= nums[i] <= 1000`
 - `-10^7 <= k <= 10^7`
 
-**Approach hint:** Running prefix sum plus a hashmap counting how many times each prefix-sum value has occurred so far; for each position, add to the answer the count of previous prefix sums equal to `currentPrefix - k`.
+Solution:
+```rust
+use std::collections::HashMap;
+
+fn main() {
+    let nums = [1, 2, 3];
+    let k = 3;
+
+    let mut current_sum = 0;
+    let mut map = HashMap::new();
+    let mut subarrays = 0;
+
+    map.insert(0, 1);
+
+    for num in &nums {
+        current_sum += num;
+
+        if let Some(val) = map.get(&(current_sum - k)) {
+            subarrays += val;
+        }
+
+        *map.entry(current_sum).or_insert(0) += 1;
+    }
+
+    println!("{}", subarrays);
+}
+```
 
 ---
 
@@ -1240,12 +1367,37 @@ Output: 2
 - `1 <= nums.length <= 10^5`
 - `-2^31 <= nums[i] <= 2^31 - 1`
 
-**Approach hint:** Index-as-hash / cyclic placement — for each value `v` in range `[1, n]`, swap it into position `v - 1` (repeating until stable), then scan the array for the first index `i` where `nums[i] != i + 1`; that `i + 1` is the answer (or `n + 1` if none found).
-
 ```
 nums = [3,4,-1,1], n=4
 place 1 at index0, 3 at index2, 4 at index3 -> [1,-1,3,4]
 scan: index1 has -1 (should be 2) -> answer = 2
+```
+
+Solution:
+```rust
+fn main() {
+    let mut nums = [7, 8, 9, 11, 12];
+
+    let mut left = 0;
+    let n = nums.len();
+
+    while left < nums.len() {
+        let left_num = nums[left];
+
+        if (left_num < 1 || left_num > n) || left_num == left + 1 {
+            left += 1;
+        } else {
+            nums.swap(left + 1, left_num);
+        }
+    }
+
+    for (i, num) in nums.iter().enumerate() {
+        if i + 1 != *num {
+            println!("Smallest Missing = {}", i + 1);
+            break;
+        }
+    }
+}
 ```
 
 ---
@@ -1275,8 +1427,6 @@ Output: ['D','C','B','A']
 - `1 <= s.length <= 10^5`
 - `s[i]` is a printable ASCII character
 
-**Approach hint:** Opposite-end two pointers — swap characters at the left and right pointers and move them toward each other until they meet or cross.
-
 ---
 
 ### 2. Two Sum II Input Array Is Sorted
@@ -1303,8 +1453,6 @@ Output: [1,3]
 - `2 <= numbers.length <= 3 * 10^4`
 - array is sorted in non-decreasing order
 - exactly one valid answer exists
-
-**Approach hint:** Two pointers starting at opposite ends — if the sum of the two pointed values is too large, move the right pointer inward; if too small, move the left pointer inward; stop when they match, exploiting the sorted order.
 
 ---
 
@@ -1333,8 +1481,6 @@ Explanation: Cleaned string "raceacar" is not a palindrome.
 - `1 <= s.length <= 2 * 10^5`
 - `s` consists of printable ASCII characters
 
-**Approach hint:** Two pointers from both ends inward, skipping over any non-alphanumeric characters as you advance, and comparing lowercased characters at each valid pair of positions.
-
 ---
 
 ### 4. 3Sum
@@ -1359,8 +1505,6 @@ Output: []
 
 - `3 <= nums.length <= 3000`
 - `-10^5 <= nums[i] <= 10^5`
-
-**Approach hint:** Sort the array, then fix each element in turn as the smallest of the triplet and use two pointers on the remaining sorted subarray to find pairs summing to its negation, skipping over duplicate values at every level to avoid repeated triplets.
 
 ---
 
@@ -1389,8 +1533,6 @@ Explanation: Removing either the 'b' or the 'c' yields a palindrome ("aca" or "a
 - `1 <= s.length <= 10^5`
 - lowercase English letters
 
-**Approach hint:** Two pointers from the outside in; the moment a mismatch is found, try skipping either the left character or the right character and check if either resulting substring is a palindrome using a simple inner two-pointer check.
-
 ---
 
 ### 6. 4Sum
@@ -1416,8 +1558,6 @@ Output: [[2,2,2,2]]
 - `1 <= nums.length <= 200`
 - `-10^9 <= nums[i] <= 10^9`
 - `-10^9 <= target <= 10^9`
-
-**Approach hint:** Sort the array, then nest two fixed-index loops (for the first two chosen numbers) around a two-pointer scan for the remaining pair, skipping duplicate values at each of the four levels — essentially a generalization of the 3Sum approach one level deeper.
 
 ---
 
@@ -1445,8 +1585,6 @@ Explanation: After alternating "a","p","b","q", word1 is exhausted, so the remai
 - `1 <= word1.length, word2.length <= 100`
 - lowercase English letters
 
-**Approach hint:** Two pointers, one per string, advancing in lockstep and appending characters to a result buffer alternately; once one pointer reaches the end of its string, append the remainder of the other string directly.
-
 ---
 
 ### 8. Rotate Array
@@ -1471,8 +1609,6 @@ Output: [3,99,-1,-100]
 
 - `1 <= nums.length <= 10^5`
 - `0 <= k <= 10^5` (k may exceed the array length, in which case use `k % n`)
-
-**Approach hint:** Triple in-place reversal — reverse the entire array, then reverse the first `k` elements, then reverse the remaining `n - k` elements; this produces the rotated array using only pointer swaps and O(1) extra space (after normalizing `k` with `k % n`).
 
 ```
 [1,2,3,4,5,6,7] --reverse all--> [7,6,5,4,3,2,1]
@@ -1506,8 +1642,6 @@ Output: [1]
 - `0 <= m, n <= 200`
 - both input arrays sorted in non-decreasing order
 
-**Approach hint:** Merge from the back — use two pointers starting at the last real elements of `nums1` and `nums2`, and a write pointer at the very end of `nums1`, repeatedly placing the larger of the two candidates at the write position and moving inward; this avoids overwriting unread values.
-
 ---
 
 ### 10. Container With Most Water
@@ -1534,8 +1668,6 @@ Output: 1
 - `2 <= height.length <= 10^5`
 - `0 <= height[i] <= 10^4`
 
-**Approach hint:** Two pointers starting at both ends; always move the pointer at the shorter line inward (since moving the taller one can never increase the area given the width shrinks), tracking the best area seen so far.
-
 ---
 
 ### 11. Remove Duplicates From Sorted Array
@@ -1560,8 +1692,6 @@ Output: k = 5, nums = [0,1,2,3,4,_,_,_,_,_]
 
 - `1 <= nums.length <= 3 * 10^4`
 - array sorted in non-decreasing order
-
-**Approach hint:** Slow/fast pointer — the slow pointer marks the last position of a confirmed-unique run; the fast pointer scans ahead, and whenever it finds a value different from the one at the slow pointer, the slow pointer advances and copies that new value in.
 
 ---
 
@@ -1590,8 +1720,6 @@ Explanation: Pairs could be (1,2), (2), (3) — 3 boats needed.
 - `1 <= people.length <= 5 * 10^4`
 - `1 <= people[i] <= limit <= 3 * 10^4`
 
-**Approach hint:** Sort the weights, then use two pointers at the lightest and heaviest ends: always place the heaviest remaining person in a boat, and pair them with the lightest remaining person if they fit together; otherwise the heaviest goes alone. Move pointers accordingly and count boats.
-
 ---
 
 ### 13. Trapping Rain Water
@@ -1616,8 +1744,6 @@ Output: 9
 
 - `1 <= height.length <= 2 * 10^4`
 - `0 <= height[i] <= 10^5`
-
-**Approach hint:** Two pointers from both ends with two running maxima (`leftMax`, `rightMax`) — always advance the side with the smaller current max, since the trapped water at that position is bounded by the smaller of the two maxima; add `currentMax - height[pointer]` to the running total at each step.
 
 ```
 height: 0 1 0 2 1 0 1 3 2 1 2 1
@@ -1653,8 +1779,6 @@ Explanation: The repeated values are all more than 2 apart.
 - 1 <= nums.length <= 100,000
 - -10^9 <= nums[i] <= 10^9
 
-**Approach hint:** Slide a window of size `k` using a hash set (or a hash map of last-seen index), checking membership before inserting and evicting elements that fall outside the window.
-
 ---
 
 ### 2. Best Time to Buy And Sell Stock
@@ -1681,8 +1805,6 @@ Explanation: Prices only fall, so no transaction is profitable.
 
 - 1 <= prices.length <= 100,000
 
-**Approach hint:** Single pass keeping the lowest price seen so far (the effective left edge of an expanding window) and updating the best profit as `current price - lowest so far`.
-
 ---
 
 ### 3. Longest Substring Without Repeating Characters
@@ -1707,8 +1829,6 @@ Output: 1
 **Constraints:**
 
 - 0 <= s.length <= 50,000
-
-**Approach hint:** Variable-size sliding window with a hash map storing each character's last seen index; when a repeat is found within the window, jump the left boundary just past its previous occurrence.
 
 ---
 
@@ -1737,8 +1857,6 @@ Explanation: Replace the one 'A' in "ABBA"-like window to get 4 same letters in 
 - 1 <= s.length <= 100,000
 - s consists of uppercase English letters
 
-**Approach hint:** Sliding window tracking a frequency count of letters inside the window and the count of the most frequent letter seen; shrink from the left whenever `(window size - most frequent count) > k`.
-
 ---
 
 ### 5. Permutation In String
@@ -1763,8 +1881,6 @@ Output: false
 **Constraints:**
 
 - 1 <= s1.length, s2.length <= 10,000
-
-**Approach hint:** Fixed-size sliding window of length `len(s1)` sliding across s2, maintaining a character-frequency count for the window and comparing it against s1's frequency count (often via a rolling "matches" counter to avoid full comparisons each shift).
 
 ---
 
@@ -1793,8 +1909,6 @@ Explanation: The total sum of the whole array is only 8, less than 11.
 - 1 <= nums.length <= 100,000
 - 1 <= nums[i] <= 10,000
 
-**Approach hint:** Variable-size sliding window: expand the right edge accumulating a running sum, and whenever the sum meets or exceeds the target, shrink from the left while updating the best (minimum) length found.
-
 ---
 
 ### 7. Find K Closest Elements
@@ -1820,8 +1934,6 @@ Explanation: Since x is to the left of the whole array, the k closest are simply
 
 - 1 <= k <= arr.length <= 10,000
 - array is sorted in ascending order
-
-**Approach hint:** Binary search for the best starting position of a size-`k` window, or maintain a shrinking two-pointer window of size greater than `k` and repeatedly discard whichever end is farther from `x` until exactly `k` elements remain.
 
 ---
 
@@ -1849,8 +1961,6 @@ Explanation: s only has one 'a', but t needs two.
 
 - 1 <= s.length, t.length <= 100,000
 
-**Approach hint:** Variable-size sliding window with a "needed" character-count map and a "have" counter; expand the right edge until the window is valid, then greedily contract the left edge while it remains valid, recording the smallest valid window seen.
-
 ---
 
 ### 9. Sliding Window Maximum
@@ -1874,8 +1984,6 @@ Output: [11]
 **Constraints:**
 
 - 1 <= k <= nums.length <= 100,000
-
-**Approach hint:** Maintain a monotonic decreasing deque of indices: pop indices from the back whenever their values are smaller than the incoming value (they can never be the max again), and pop from the front whenever the front index falls outside the current window; the front of the deque is always the current window's maximum.
 
 ---
 
@@ -1907,8 +2015,6 @@ Explanation: Record 1, then cancel it, leaving nothing.
 
 - 1 <= ops.length <= 1000
 - Integer operations fit in a 32-bit signed range.
-
-**Approach hint:** Use a stack to simulate the running scores directly — push numbers, pop for "C", peek/compute-and-push for "D" and "+" — then sum the stack at the end.
 
 ---
 
@@ -1943,8 +2049,6 @@ Explanation: Brackets are not properly nested even though counts match.
 - 1 <= s.length <= 10^4
 - s consists only of the six bracket characters.
 
-**Approach hint:** Push opening brackets onto a stack; on a closing bracket, check that it matches the type on top of the stack (pop if so, else fail); string is valid only if the stack is empty at the end.
-
 ```
 "([)]"
 push '(' -> ['(']
@@ -1977,8 +2081,6 @@ Output: [null, 5, true]
 - 1 <= number of calls <= 100
 - All operations are valid (pop/top only called on non-empty stack).
 
-**Approach hint:** Use one queue; on push, enqueue the new element and then rotate the queue by dequeuing-and-re-enqueuing all the earlier elements behind it, so the newest element ends up at the front — making pop/top simply dequeue/peek front in O(n) push time.
-
 ---
 
 ### 4. Implement Queue using Stacks
@@ -2004,8 +2106,6 @@ Output: [null, 9, true]
 - 1 <= number of calls <= 100
 - All operations are valid.
 
-**Approach hint:** Keep two stacks — an "in" stack for pushes and an "out" stack for pops/peeks; whenever the "out" stack is empty and a pop/peek is requested, dump all elements from "in" into "out" (reversing order), giving amortized O(1) per operation.
-
 ---
 
 ### 5. Min Stack
@@ -2030,8 +2130,6 @@ Output: [null, null, 5, null, 5]
 
 - -2^31 <= values <= 2^31 - 1
 - Up to 3*10^4 operations.
-
-**Approach hint:** Maintain a second "min-tracking" stack alongside the main stack, where each push also pushes the current minimum-so-far (min of new value and previous min-stack top), so getMin is just peeking the min stack.
 
 ```
 push -2: main[-2]      minStack[-2]
@@ -2067,8 +2165,6 @@ Explanation: 4 + (13/5) = 4 + 2 = 6
 - 1 <= tokens.length <= 10^4
 - The expression is always a valid RPN expression.
 
-**Approach hint:** Push numbers onto a stack; whenever an operator token is seen, pop the top two operands (careful with order for - and /), apply the operator, and push the result back — the final remaining stack value is the answer.
-
 ---
 
 ### 7. Generate Parentheses
@@ -2092,8 +2188,6 @@ Output: ["()"]
 **Constraints:**
 
 - 1 <= n <= 8
-
-**Approach hint:** Backtracking that tracks the count of open and close parens used so far; you may add an open paren if opens used < n, and may add a close paren only if closes used < opens used, ensuring the "stack" of unmatched opens never goes negative.
 
 ```
 n=2:
@@ -2136,8 +2230,6 @@ Explanation: 1 and -1 collide and are equal size, so both are destroyed. The two
 - 1 <= asteroids.length <= 10^4
 - -1000 <= asteroids[i] <= 1000, asteroids[i] != 0
 
-**Approach hint:** Use a stack to hold surviving asteroids moving right; when a new left-moving asteroid arrives, repeatedly pop-and-compare against the stack top (which must be moving right) resolving collisions until either it explodes, the top explodes, or there's nothing left to collide with — then push if it survives.
-
 ---
 
 ### 9. Daily Temperatures
@@ -2162,8 +2254,6 @@ Output: [1,1,1,0]
 
 - 1 <= temperatures.length <= 10^5
 - 30 <= temperatures[i] <= 100
-
-**Approach hint:** Monotonic decreasing stack of indices — for each new temperature, pop all indices on the stack whose temperature is lower than the current one, computing the day-gap for each popped index, then push the current index.
 
 ```
 temps: 73 74 75 ...
@@ -2199,8 +2289,6 @@ Explanation: Prices strictly increasing, so each new price's span grows by absor
 - Up to 10^4 calls to next(price)
 - 1 <= price <= 10^5
 
-**Approach hint:** Monotonic decreasing stack storing (price, span) pairs — when a new price arrives, pop all entries with price <= new price, accumulating their spans into the new entry's span before pushing, giving amortized O(1) per call.
-
 ---
 
 ### 11. Car Fleet
@@ -2228,8 +2316,6 @@ Output: 1
 - 0 <= position[i] < target
 - All positions are distinct.
 
-**Approach hint:** Sort cars by starting position descending (closest to target first), compute each car's time to reach the target, and use a stack: a car merges into the fleet ahead (doesn't form a new fleet) if its time-to-target is <= the time of the fleet currently at the top of the stack, otherwise it forms a new fleet (push its time).
-
 ---
 
 ### 12. Simplify Path
@@ -2255,8 +2341,6 @@ Output: "/c"
 - 1 <= path.length <= 3000
 - path is a valid Unix-style absolute path made of letters, digits, '.', '/', '_', '-'.
 
-**Approach hint:** Split the path by "/", push each non-empty, non-"." component onto a stack, and for ".." pop the stack (if non-empty); finally join the remaining stack contents with "/" prefixed by a leading "/".
-
 ---
 
 ### 13. Decode String
@@ -2281,8 +2365,6 @@ Output: "accaccacc"
 
 - 1 <= s.length <= 30
 - k is a positive integer, and the decoded string never exceeds a reasonable length (fits comfortably in memory).
-
-**Approach hint:** Use a stack of (previous_string, repeat_count) pairs — when you hit '[', push the string built so far and the current number, reset both; when you hit ']', pop the pair and prepend/repeat to build the completed nested segment back into the outer string.
 
 ```
 "3[a2[c]]"
@@ -2322,8 +2404,6 @@ Output: 1, 1
 - 0 <= value <= 10^9
 - Up to 2*10^4 calls total; pop is only called on a non-empty structure.
 
-**Approach hint:** Track a frequency count per value plus a map from frequency-level to a stack of values pushed at that frequency (group-by-frequency stacks) and a running maxFreq counter; pop always pulls from the stack at maxFreq, decrementing counts and maxFreq as groups empty.
-
 ---
 
 ### 15. Largest Rectangle In Histogram
@@ -2349,8 +2429,6 @@ Output: 4
 
 - 1 <= heights.length <= 10^5
 - 0 <= heights[i] <= 10^4
-
-**Approach hint:** Monotonic increasing stack of indices — when the current bar is shorter than the bar at the stack's top, pop and finalize the rectangle for the popped bar using (current index - new stack top index - 1) as width, repeating until the stack top is shorter or empty; append a sentinel 0-height bar at the end to flush remaining bars.
 
 ```
 heights: [2,1,5,6,2,3]
@@ -2392,8 +2470,6 @@ Explanation: 6 is not present anywhere in the array.
 - 1 <= nums.length <= 10^4
 - Array values are unique and sorted in strictly ascending order.
 - -10^4 <= nums[i], target <= 10^4
-
-**Approach hint:** Classic binary search — maintain `lo`/`hi` pointers, compare `nums[mid]` to target, and cut the search space in half each iteration.
 
 ```
 lo                          hi
@@ -2437,8 +2513,6 @@ Explanation: 7 is larger than everything, so it goes at the end.
 - Array is sorted ascending with unique values.
 - -10^4 <= nums[i], target <= 10^4
 
-**Approach hint:** Standard binary search, but instead of returning -1 on failure, return the `lo` pointer at the point the loop terminates — that is naturally the correct insertion index.
-
 ---
 
 ### 3. Guess Number Higher Or Lower
@@ -2466,8 +2540,6 @@ Explanation: Only one possible number, so it must be it.
 - 1 <= n <= 2^31 - 1
 - 1 <= picked <= n
 - The guess API is consistent with the picked number.
-
-**Approach hint:** Binary search over the range [1, n], narrowing based on the feedback from the `guess` call at each midpoint.
 
 ---
 
@@ -2500,8 +2572,6 @@ Output: false
 - -10^4 <= matrix[i][j], target <= 10^4
 - Each row sorted ascending; matrix as a whole forms one sorted sequence.
 
-**Approach hint:** Treat the 2D grid as a flattened 1D sorted array of length m*n, and binary search it directly using `mid / n` and `mid % n` to map back to row/column.
-
 ---
 
 ### 5. Sqrt(x)
@@ -2526,8 +2596,6 @@ Explanation: 5*5 = 25 <= 27, but 6*6 = 36 > 27, so the floor of sqrt(27) is 5.
 **Constraints:**
 
 - 0 <= x <= 2^31 - 1
-
-**Approach hint:** Binary search the answer between 0 and x (or 0 and 46341), checking `mid*mid` against x to steer the search, taking care to use a wide enough integer type to avoid overflow.
 
 ---
 
@@ -2556,8 +2624,6 @@ Explanation: With only one hour per pile allowed (5 piles, 5 hours), she must ea
 - 1 <= piles.length <= 10^4
 - piles.length <= h <= 10^9
 - 1 <= piles[i] <= 10^9
-
-**Approach hint:** Binary search on the answer (the eating speed k), from 1 to max(piles); for each candidate speed compute total hours needed and shrink the search range based on whether it's within budget.
 
 ```
 speed: 1 ......... k .......... max(piles)
@@ -2592,8 +2658,6 @@ Explanation: Split as [3,2],[2,4],[1,4].
 - 1 <= D <= weights.length <= 5*10^4
 - 1 <= weights[i] <= 500
 
-**Approach hint:** Binary search the answer (ship capacity) between max(weights) and sum(weights); simulate a greedy day-by-day loading to check if a given capacity needs at most D days.
-
 ---
 
 ### 8. Find Minimum In Rotated Sorted Array
@@ -2620,8 +2684,6 @@ Explanation: The array wasn't actually rotated (or rotated a full cycle), so the
 - 1 <= nums.length <= 5000
 - All values unique.
 - Array is a rotation of some ascending sorted array.
-
-**Approach hint:** Modified binary search — compare `nums[mid]` to `nums[hi]`; if `nums[mid] > nums[hi]` the minimum lies to the right of mid, otherwise it lies at or before mid.
 
 ```
 [4, 5, 6, 7, 0, 1, 2]
@@ -2654,8 +2716,6 @@ Output: -1
 - All values unique.
 - Array is a rotation of an ascending sorted array.
 
-**Approach hint:** Modified binary search: at each step determine which half (left of mid or right of mid) is properly sorted, then check whether the target falls in that sorted half's range to decide which side to continue searching.
-
 ---
 
 ### 10. Search In Rotated Sorted Array II
@@ -2680,8 +2740,6 @@ Output: false
 
 - 1 <= nums.length <= 5000
 - Array is a rotation of a non-decreasing sorted array (duplicates allowed).
-
-**Approach hint:** Same rotated binary search idea as the unique-values version, but when `nums[lo] == nums[mid] == nums[hi]` you can't tell which side is sorted, so just shrink the window by incrementing `lo` and decrementing `hi` in that ambiguous case (worst case degrades to O(n)).
 
 ---
 
@@ -2716,8 +2774,6 @@ Explanation: No values have ever been set for this key.
 - set calls for the same key use strictly increasing timestamps.
 - At most 2*10^5 total calls.
 
-**Approach hint:** Store a list of (timestamp, value) pairs per key (a hash map of key -> list); since timestamps are inserted in increasing order, binary search that list for the largest timestamp <= the query timestamp.
-
 ---
 
 ### 12. Split Array Largest Sum
@@ -2745,8 +2801,6 @@ Explanation: Split as [1,2,3] and [4,5], with sums 6 and 9; the max is 9, which 
 - 1 <= nums.length <= 1000
 - 0 <= nums[i] <= 10^6
 - 1 <= k <= min(50, nums.length)
-
-**Approach hint:** Binary search on the answer (the candidate "largest subarray sum"), between max(nums) and sum(nums); use a greedy pass that counts how many subarrays are needed to keep every subarray sum <= the candidate, adjusting the search bound based on whether that count exceeds k.
 
 ---
 
@@ -2776,8 +2830,6 @@ Explanation: Merged sorted array is [1,2,3,4]; median is the average of the two 
 - Total combined length up to about 2000 (classic constraint; can be larger)
 - Arrays are each individually sorted ascending.
 
-**Approach hint:** Binary search on the smaller array to choose a partition point, mirror the corresponding partition in the other array so that the left portions together hold exactly half the total elements, and check that the boundary values satisfy the "everything on the left is <= everything on the right" property.
-
 ---
 
 ### 14. Find in Mountain Array
@@ -2805,8 +2857,6 @@ Explanation: 3 never appears anywhere in the array.
 - 3 <= mountainArr.length <= 10^4
 - The number of calls to get(index) is limited (typically around 100), rewarding an O(log n) solution.
 - Array strictly increases then strictly decreases (single peak).
-
-**Approach hint:** Three binary searches: first find the peak index using a binary search that compares `get(mid)` to `get(mid+1)`, then binary search the strictly increasing left half for the target, and if not found there, binary search the strictly decreasing right half (with reversed comparison logic).
 
 ```
 values
@@ -2853,8 +2903,6 @@ Output: null
 - 0 <= number of nodes <= 5000
 - Node values within a typical 32-bit integer range.
 
-**Approach hint:** Iteratively walk the list with `prev`/`curr` pointers, redirecting each node's `next` pointer to `prev` before advancing (or solve recursively by reversing the rest of the list first and then fixing the tail's pointer).
-
 ```
 Before:  null <- 1    2 -> 3 -> 4 -> null
                  prev curr
@@ -2889,8 +2937,6 @@ Output: 1 -> 5 -> 2 -> 4 -> 3 -> null
 - 1 <= number of nodes <= 5*10^4
 - Node values in a typical integer range.
 
-**Approach hint:** Find the middle with slow/fast pointers, reverse the second half of the list, then merge (zip) the first half and reversed second half together node by node.
-
 ```
 Original:      1 -> 2 -> 3 -> 4 -> 5
 Split at mid:  1 -> 2 -> 3      5 -> 4  (second half reversed)
@@ -2923,8 +2969,6 @@ Output: 0 -> null
 
 - 0 <= number of nodes in each list <= 50
 - Both lists individually sorted in non-decreasing order.
-
-**Approach hint:** Use a dummy head node and a tail pointer; repeatedly compare the current fronts of both lists and attach the smaller one, then attach whichever list still has remaining nodes at the end.
 
 ```
 list1: 1 -> 2 -> 4
@@ -2961,8 +3005,6 @@ Output: false
 - 0 <= number of nodes <= 10^4
 - At most one cycle may exist, formed by some node's next pointer pointing to an earlier node.
 
-**Approach hint:** Floyd's tortoise-and-hare — advance a slow pointer one step and a fast pointer two steps at a time; if they ever meet, there is a cycle, and if fast reaches null there is none.
-
 ---
 
 ### 5. Remove Nth Node From End of List
@@ -2988,8 +3030,6 @@ Output: null
 
 - 1 <= number of nodes <= 30
 - 1 <= n <= number of nodes
-
-**Approach hint:** Two-pointer technique — advance a lead pointer n steps ahead first, then move both lead and a trail pointer together until lead reaches the end; the trail pointer will then sit just before the node to remove. A dummy head simplifies removing the actual head node.
 
 ```
 1 -> 2 -> 3 -> 4 -> 5 -> null
@@ -3027,8 +3067,6 @@ Output: single copied node X' with random -> X', next -> null
 - 0 <= number of nodes <= 1000
 - Each random pointer points to some node in the list or is null.
 
-**Approach hint:** Either use a hash map from original node to its copy (two passes: create copies, then wire next/random using the map), or the O(1) extra space trick of interleaving each copy node directly after its original in the same list before splitting the two lists apart.
-
 ```
 Original interleaved trick:
 A -> A' -> B -> B' -> C -> C' -> null
@@ -3062,8 +3100,6 @@ Output: 0 -> 0 -> 1 -> null   (100)
 - 1 <= number of nodes in each list <= 100
 - 0 <= digit value <= 9 (no leading zero except a single zero node)
 
-**Approach hint:** Simulate elementary-school addition: walk both lists simultaneously, summing corresponding digits plus a carry, creating a new result node for each digit, and appending one extra node if a carry remains after both lists are exhausted.
-
 ---
 
 ### 8. Find The Duplicate Number
@@ -3090,8 +3126,6 @@ Output: 3
 - Every value is between 1 and n inclusive.
 - At least one value repeats (may repeat more than once, or multiple different values may repeat).
 
-**Approach hint:** Treat the array as an implicit linked list where index i points to index nums[i]; the duplicate creates a cycle, so run Floyd's cycle detection (slow/fast pointers) followed by the standard cycle-entry-point-finding phase to locate the duplicate value.
-
 ---
 
 ### 9. Reverse Linked List II
@@ -3117,8 +3151,6 @@ Explanation: Reversing a single-node segment changes nothing.
 
 - 1 <= number of nodes <= 500
 - 1 <= left <= right <= number of nodes
-
-**Approach hint:** Walk to the node just before position `left` (using a dummy head to handle left=1 cleanly), then repeatedly move the node right after that point to the front of the sublist ("insertion at head" technique) exactly (right - left) times.
 
 ```
 Before:  1 -> 2 -> 3 -> 4 -> 5
@@ -3152,8 +3184,6 @@ Rear()     -> 4
 
 - 1 <= capacity <= 1000
 - At most 3000 total operation calls.
-
-**Approach hint:** Can be implemented with a fixed-size array plus head index and count (or head/tail indices), using modulo arithmetic to wrap indices around; alternatively implementable with a circular doubly linked list of fixed max size.
 
 ```
 Ring buffer of size 5, head=1, count=3:
@@ -3190,8 +3220,6 @@ get(4) -> 4
 - 0 <= key, value <= 10^4
 - Up to 2*10^5 total calls.
 
-**Approach hint:** Combine a hash map (key -> node) with a doubly linked list ordered by recency; on access, unlink and move the node to the front (most-recently-used end), and on overflow, evict the node at the back (least-recently-used end).
-
 ```
 MRU  head <-> [k1] <-> [k2] <-> [k3] <-> tail  LRU
                                     ^ evict this one when full
@@ -3226,8 +3254,6 @@ get(4) -> 4
 - 0 <= key, value <= 10^9
 - Up to 2*10^5 total calls.
 
-**Approach hint:** Maintain a hash map from key to (value, frequency), plus a hash map from frequency to a doubly linked list of keys at that frequency (ordered by recency), and track the current minimum frequency for O(1) eviction lookup.
-
 ---
 
 ### 13. Merge K Sorted Lists
@@ -3253,8 +3279,6 @@ Output: null
 - 0 <= k <= 10^4
 - 0 <= length of each list <= 500
 - Total number of nodes up to 10^4
-
-**Approach hint:** Use a min-heap (priority queue) holding the front node of each list, repeatedly popping the smallest and pushing its successor; alternatively merge lists pairwise in a divide-and-conquer fashion using the two-list merge routine, which gives O(N log k) overall.
 
 ```
 Heads:  [1,4,5]  [1,3,4]  [2,6]
@@ -3288,8 +3312,6 @@ Explanation: [1,2,3] is reversed; the leftover [4,5] has fewer than 3 nodes so i
 - 1 <= number of nodes <= 5000
 - 1 <= k <= number of nodes
 - You should not simply swap node values; the actual nodes must be relinked.
-
-**Approach hint:** First check that at least k nodes remain from the current position (otherwise stop and leave the rest untouched), then reverse exactly k nodes in place (same technique as basic list reversal), and recursively/iteratively connect the reversed segment's tail to the result of processing the rest of the list.
 
 ```
 Before:  1 -> 2 -> 3 -> 4 -> 5      (k=2)
@@ -3334,8 +3356,6 @@ Output: []
 - The number of nodes is in the range 0 to 100.
 - Node values fit in a standard 32-bit signed integer.
 
-**Approach hint:** Recursive DFS (left, node, right), or iterative with an explicit stack simulating recursion.
-
 ---
 
 ### 2. Lowest Common Ancestor of a Binary Search Tree
@@ -3371,8 +3391,6 @@ Explanation: 2 is an ancestor of 4, and a node is allowed to be its own ancestor
 - All node values are unique.
 - p and q are guaranteed to exist in the tree and are different nodes.
 
-**Approach hint:** Use the BST ordering property — walk down from the root, going left if both values are smaller than the current node, right if both are larger, and stopping at the first node where they split.
-
 ---
 
 ### 3. Binary Tree Preorder Traversal
@@ -3405,8 +3423,6 @@ Output: [5, 4, 6]
 
 - Number of nodes is between 0 and 100.
 - Node values fit in standard integer range.
-
-**Approach hint:** Recursive DFS visiting (node, left, right), or an iterative stack pushing right child before left child so left is processed first.
 
 ---
 
@@ -3442,8 +3458,6 @@ Output: [10]
 - Number of nodes is between 0 and 10^4.
 - All node values are unique, and the value to insert is not already present.
 
-**Approach hint:** Walk down the tree from the root following BST comparison rules until you reach a null spot, then attach a new node there.
-
 ---
 
 ### 5. Binary Tree Postorder Traversal
@@ -3475,8 +3489,6 @@ Output: [2, 3, 1]
 **Constraints:**
 
 - Number of nodes is between 0 and 100.
-
-**Approach hint:** Recursive DFS visiting (left, right, node); iteratively can be done with two stacks or one stack plus a "last visited" pointer.
 
 ---
 
@@ -3515,8 +3527,6 @@ Explanation: 8 is not in the tree, so nothing changes.
 - Number of nodes is between 0 and 10^4.
 - All values are unique.
 
-**Approach hint:** Recursive search to find the node; when found, handle three cases — no children (just remove), one child (splice it up), two children (replace value with successor/predecessor and recursively delete that value from the subtree).
-
 ---
 
 ### 7. Binary Tree Level Order Traversal
@@ -3548,8 +3558,6 @@ Output: [[1]]
 **Constraints:**
 
 - Number of nodes is between 0 and 2000.
-
-**Approach hint:** Breadth-first search using a queue, processing one full level (recording its current size) before moving to the next.
 
 ---
 
@@ -3583,8 +3591,6 @@ Output: [1, 3]
 
 - Number of nodes is between 0 and 100.
 
-**Approach hint:** BFS level order, keeping only the last node value seen at each level (or DFS right-first, recording the first node seen at each new depth).
-
 ---
 
 ### 9. Construct Quad Tree
@@ -3616,8 +3622,6 @@ Explanation: the whole grid is uniform, so no subdivision is needed.
 
 - n is a power of 2, with n between 1 and 64.
 - Grid values are only 0 or 1.
-
-**Approach hint:** Recursive divide-and-conquer — check if the current quadrant is all the same value; if so make a leaf, otherwise split into 4 sub-quadrants and recurse.
 
 ---
 
@@ -3654,8 +3658,6 @@ Explanation: Both 1 and 2 are good since 2 >= 1.
 - Number of nodes is between 1 and 10^5.
 - Node values range roughly from -10^4 to 10^4.
 
-**Approach hint:** DFS carrying along the maximum value seen so far on the current path; increment a counter whenever the current node's value is >= that running maximum.
-
 ---
 
 ### 11. Validate Binary Search Tree
@@ -3691,8 +3693,6 @@ to 4 itself.
 - Number of nodes is between 1 and 10^4.
 - Values fit within a standard 32-bit signed integer range.
 
-**Approach hint:** Recursive DFS passing down a valid (low, high) range for each node, or an inorder traversal checking that values come out strictly increasing.
-
 ---
 
 ### 12. Kth Smallest Element in a BST
@@ -3727,8 +3727,6 @@ Explanation: Sorted order is 2, 3, 4, 5, 6, so the 3rd smallest is 4.
 - Number of nodes is between 1 and 10^4.
 - 1 <= k <= number of nodes.
 
-**Approach hint:** Inorder traversal produces values in sorted order for a BST — stop early once you've visited the k-th element (iterative with an explicit stack avoids building the whole list).
-
 ---
 
 ### 13. Construct Binary Tree From Preorder And Inorder Traversal
@@ -3761,8 +3759,6 @@ Output: [1]
 
 - Number of nodes is between 1 and 3000.
 - All values are unique.
-
-**Approach hint:** The first element of preorder is always the root; find that value's position in inorder to split it into left/right subtree ranges, then recurse (use a hash map from value to inorder index for O(1) lookups).
 
 ---
 
@@ -3801,8 +3797,6 @@ Explanation: Rob nodes 4 and 5 (the two children of root): 4 + 5 = 9.
 - Number of nodes is between 1 and 10^4.
 - Node values range from 0 to 10^4.
 
-**Approach hint:** Tree DP returning a pair of values from each subtree — (best if this node is robbed, best if this node is not robbed) — combined bottom-up via post-order traversal.
-
 ---
 
 ### 15. Delete Leaves With a Given Value
@@ -3839,8 +3833,6 @@ Output: [1, 3, null, null, 2]
 - Number of nodes is between 1 and 3000.
 - Values range roughly from 1 to 1000.
 
-**Approach hint:** Post-order DFS (process children before the current node) so that after recursively cleaning a subtree, you can check whether the current node has become a target-valued leaf and prune it.
-
 ---
 
 ### 16. Binary Tree Maximum Path Sum
@@ -3873,8 +3865,6 @@ Explanation: The best path is 15 -> 20 -> 7 = 42, ignoring the negative root.
 
 - Number of nodes is between 1 and 3 * 10^4.
 - Node values roughly range from -1000 to 1000.
-
-**Approach hint:** Recursive DFS where each call returns the best downward-only path sum from that node (clipped at 0 for negative branches), while updating a global maximum that considers combining the node with both its left and right downward sums (a "bend" through the node).
 
 ---
 
@@ -3911,8 +3901,6 @@ Deserialize("#") -> empty tree
 - Number of nodes is between 0 and 10^4.
 - Node values fit in a 32-bit signed integer range.
 
-**Approach hint:** Preorder DFS serialization using a sentinel marker (e.g., "#") for null children; deserialize by consuming tokens from the same sequence in the same preorder order, recursively rebuilding left and right subtrees.
-
 ---
 
 ### 18. Invert Binary Tree
@@ -3946,8 +3934,6 @@ Output: [2, 3, 1]
 
 - Number of nodes is between 0 and 100.
 
-**Approach hint:** Recursive DFS (or BFS) swapping the left and right child pointers at every node.
-
 ---
 
 ### 19. Maximum Depth of Binary Tree
@@ -3979,8 +3965,6 @@ Output: 0
 **Constraints:**
 
 - Number of nodes is between 0 and 10^4.
-
-**Approach hint:** Recursive DFS: depth(node) = 1 + max(depth(left), depth(right)), with depth(null) = 0. Iterative BFS level counting also works.
 
 ---
 
@@ -4014,8 +3998,6 @@ Output: 1
 **Constraints:**
 
 - Number of nodes is between 1 and 10^4.
-
-**Approach hint:** Post-order DFS computing each node's height while simultaneously tracking a running maximum of (left height + right height) at every node.
 
 ---
 
@@ -4051,8 +4033,6 @@ under node 2, exceeding a height difference of 1.
 
 - Number of nodes is between 0 and 5000.
 
-**Approach hint:** Bottom-up DFS returning height for each subtree, short-circuiting (returning a sentinel like -1) as soon as an imbalance is detected anywhere, to avoid recomputation.
-
 ---
 
 ### 22. Same Tree
@@ -4078,8 +4058,6 @@ different structure even though the values used are the same.
 **Constraints:**
 
 - Each tree has between 0 and 100 nodes.
-
-**Approach hint:** Simultaneous recursive DFS on both trees — compare current node values and recurse on both left pairs and right pairs, failing fast on any mismatch or structural difference.
 
 ---
 
@@ -4116,8 +4094,6 @@ have, so it's no longer an exact match.
 
 - root has between 1 and 2000 nodes; subRoot has between 1 and 1000 nodes.
 
-**Approach hint:** For every node in root, check if the subtree rooted there is identical to subRoot using a "same tree" comparison; do this check at each node via DFS traversal of root.
-
 ---
 
 ## Tries (4)
@@ -4145,8 +4121,6 @@ Output: [true, false]
 - `1 <= word.length, prefix.length <= 2000`
 - lowercase English letters only
 - up to `3 * 10^4` total calls
-
-**Approach hint:** Each trie node holds an array/map of child pointers (one per possible next letter) and a boolean flag marking "end of word"; `insert` walks/creates nodes letter by letter, `search` walks and checks the end-of-word flag at the final node, and `startsWith` walks and just checks that the path exists.
 
 ```
 insert("app"), insert("apple")
@@ -4179,8 +4153,6 @@ Output: [true, true, false]
 - lowercase letters and `.` in search queries
 - up to `10^4` calls total
 
-**Approach hint:** Build a trie exactly like Implement Trie, but make `search` a recursive/backtracking function — when a `.` is encountered, try every existing child branch at that node rather than a single fixed letter.
-
 ---
 
 ### 3. Extra Characters in a String
@@ -4208,8 +4180,6 @@ Explanation: "say" (3 leftover characters) + "hello" + "world" matched exactly.
 - `1 <= s.length <= 50`
 - `1 <= dictionary.length <= 50`
 - dictionary words and `s` consist of lowercase letters, all dictionary words distinct
-
-**Approach hint:** Dynamic programming over string positions, `dp[i]` = minimum extra characters for `s[i:]`; at each index either skip the character as "extra" (`dp[i+1] + 1`) or try matching every dictionary word (accelerated by inserting the dictionary into a trie) that starts at index `i` and jump past it with zero extra cost.
 
 ---
 
@@ -4242,8 +4212,6 @@ Explanation: "abcb" would require reusing the cell containing 'b', which isn't a
 - `1 <= words.length <= 3 * 10^4`
 - `1 <= words[i].length <= 10`
 - board and words consist of lowercase English letters
-
-**Approach hint:** Insert all words into a shared trie, then run DFS/backtracking from every cell in the grid simultaneously following trie edges; whenever the DFS path reaches a trie node flagged as a complete word, record it (and prune finished/dead branches from the trie as you go to speed up remaining searches).
 
 ```
 Trie built from ["oath","pea","eat","rain"]:
@@ -4280,8 +4248,6 @@ Output: -3, -2, -2
 - 1 <= k <= 10^4
 - Total numbers added over the object's lifetime <= 10^4
 
-**Approach hint:** Maintain a min-heap capped at size k — keep only the k largest values seen; whenever a new value comes in, push it and pop the smallest if the heap exceeds size k, so the heap's minimum (top) is always the k-th largest.
-
 ---
 
 ### 2. Last Stone Weight
@@ -4307,8 +4273,6 @@ Output: 1
 
 - 1 <= stones.length <= 30
 - 1 <= stones[i] <= 1000
-
-**Approach hint:** Use a max-heap (or negate values for a min-heap): repeatedly pop the two largest, push back their difference if nonzero, until 0 or 1 stones remain.
 
 ---
 
@@ -4336,8 +4300,6 @@ Output: [[3,3],[-2,4]]
 - 1 <= k <= points.length <= 10^4
 - -10^4 <= coordinates <= 10^4
 
-**Approach hint:** Use a max-heap of size k keyed by squared distance (avoids sqrt) — push points in, popping the farthest whenever the heap exceeds size k, leaving the k closest at the end.
-
 ---
 
 ### 4. Kth Largest Element In An Array
@@ -4362,8 +4324,6 @@ Output: 4
 
 - 1 <= k <= nums.length <= 10^4
 - -10^4 <= nums[i] <= 10^4
-
-**Approach hint:** Maintain a min-heap of size k (push each number, pop the smallest whenever size exceeds k); the heap's remaining minimum is the k-th largest. (Quickselect gives average O(n) as an alternative approach.)
 
 ---
 
@@ -4393,8 +4353,6 @@ Explanation: No cooldown needed, so tasks run back-to-back.
 - 0 <= n <= 100
 - Tasks are uppercase English letters.
 
-**Approach hint:** Compute frequency counts and use the formula based on the most frequent task: arrange (maxFreq-1) full cooldown "blocks" of size (n+1), fill with other frequent tasks, then take max(that formula, tasks.length) since ties can eliminate idle slots — a max-heap can also simulate it directly by always scheduling the currently most frequent available task each round.
-
 ---
 
 ### 6. Design Twitter
@@ -4419,8 +4377,6 @@ Output: [100]
 
 - Up to 3*10^4 total calls to all methods.
 - A user cannot follow themselves; all user/tweet IDs are positive.
-
-**Approach hint:** Store each user's tweets as a list with a global increasing timestamp; for getNewsFeed, gather the most recent tweets from the user and everyone they follow and use a max-heap (keyed by timestamp) to merge these per-user sorted lists and take the top 10 overall.
 
 ---
 
@@ -4449,8 +4405,6 @@ Explanation: All tasks arrive simultaneously at time 7, so they run purely in or
 - 1 <= tasks.length <= 10^5
 - 1 <= enqueueTime, processingTime <= 10^9
 
-**Approach hint:** Sort tasks by enqueue time; use a min-heap keyed by (processingTime, originalIndex) for tasks that have "arrived" — advance a simulated clock, pushing newly-arrived tasks into the heap, popping the shortest job to run next, and jumping the clock forward to the next task's arrival time if the heap is empty.
-
 ---
 
 ### 8. Reorganize String
@@ -4477,8 +4431,6 @@ Explanation: 'a' appears 3 times out of 4 characters, too dominant to separate �
 - 1 <= s.length <= 500
 - s consists of lowercase English letters.
 
-**Approach hint:** Count character frequencies and use a max-heap keyed by frequency — repeatedly pop the most frequent character, append it to the result, and hold it aside for one round (so it isn't reused immediately) before pushing it back, ensuring no two identical characters end up adjacent; if at any point the heap is empty but characters remain, it's impossible.
-
 ---
 
 ### 9. Longest Happy String
@@ -4504,8 +4456,6 @@ Explanation: Only a and b available; best achievable length is 5 without three a
 **Constraints:**
 
 - 0 <= a, b, c <= 100
-
-**Approach hint:** Max-heap keyed by remaining count — greedily append the most abundant letter unless the last two characters of the result are already that same letter, in which case take the next-most-abundant letter instead, continuing until the heap is empty or no valid letter can be added.
 
 ---
 
@@ -4534,8 +4484,6 @@ Output: true
 - trips[i].length == 3, values are non-negative integers, start < end
 - 0 <= capacity <= 10^5
 
-**Approach hint:** Use a min-heap (or sort events) keyed by position to process pickups and drop-offs in order along the route — push (start, +numPassengers) and (end, -numPassengers) events, sort/pop by position, and track a running passenger total, failing if it ever exceeds capacity. (A simple difference-array over positions also works well here.)
-
 ---
 
 ### 11. Find Median From Data Stream
@@ -4561,8 +4509,6 @@ Output: 6, 8, 6
 
 - Up to 5*10^4 calls to addNum
 - -10^5 <= num <= 10^5
-
-**Approach hint:** Maintain two heaps: a max-heap holding the smaller half of numbers and a min-heap holding the larger half, keeping their sizes balanced (differing by at most 1); the median is either the top of the larger-sized heap, or the average of both tops when sizes are equal.
 
 ```
 stream: 1,2,3
@@ -4598,8 +4544,6 @@ Explanation: Complete all three projects in order of affordability: profit 1 (ca
 - 0 <= w <= 10^9
 - profits.length == capital.length <= 10^5
 
-**Approach hint:** Use two heaps: a min-heap of projects sorted by required capital (to find newly-affordable ones as capital grows) and a max-heap of profits among currently-affordable projects — at each of the k rounds, push all newly-affordable projects into the max-heap, then pop the highest profit one and add it to capital.
-
 ## Backtracking (16)
 
 ### 1. Sum of All Subsets XOR Total
@@ -4626,8 +4570,6 @@ Explanation: All 8 subsets' XOR values sum to 28.
 
 - 1 <= nums.length <= 12
 - 1 <= nums[i] <= 20
-
-**Approach hint:** Simple backtracking/DFS that at each index either includes or excludes the element, tracking a running XOR, and adds the running XOR to a total sum at every leaf (there's also an O(n) bit-trick shortcut, but brute-force recursion is the intended pattern here).
 
 ```
             {}(xor=0)
@@ -4663,8 +4605,6 @@ Output: [[],[0]]
 
 - 1 <= nums.length <= 10
 - All integers are distinct.
-
-**Approach hint:** Backtracking where at each recursive call you either add the current path as a valid subset (since every prefix is a valid subset) and then try including each remaining element one at a time, advancing an index to avoid reordering/duplicating picks.
 
 ```
 index=0 []
@@ -4702,8 +4642,6 @@ Output: [[2,2,2,2],[2,3,3],[3,5]]
 - All candidates are distinct.
 - 1 <= target <= 40
 
-**Approach hint:** DFS/backtracking over a start index, at each step choosing to either reuse the current candidate (staying at the same index) or move to the next candidate; prune branches where the running sum exceeds target.
-
 ---
 
 ### 4. Combination Sum II
@@ -4730,8 +4668,6 @@ Output: [[1,2,2],[5]]
 - 1 <= candidates[i] <= 50
 - 1 <= target <= 30
 
-**Approach hint:** Sort first, then backtrack advancing the index by one each recursive step (no reuse); at each level of the loop skip over a candidate value if it equals the previous sibling value already tried at that same recursion depth, which prevents duplicate combinations.
-
 ---
 
 ### 5. Combinations
@@ -4757,8 +4693,6 @@ Output: [[1]]
 - 1 <= n <= 20
 - 1 <= k <= n
 
-**Approach hint:** Backtracking with a start pointer that only moves forward, building a path of length k; you can prune early if the remaining numbers available are fewer than the slots still needed.
-
 ---
 
 ### 6. Permutations
@@ -4783,8 +4717,6 @@ Output: [[0,1],[1,0]]
 
 - 1 <= nums.length <= 6
 - All integers are distinct.
-
-**Approach hint:** Backtracking with a "used" boolean array (or by swapping elements in place) — at each recursive level try every not-yet-used element as the next position in the current permutation, and undo the choice after recursing (classic choose/explore/unchoose).
 
 ```
 [ ] -> choose 1 -> [1, _, _]
@@ -4817,8 +4749,6 @@ Output: [[],[4],[4,4],[4,4,4]]
 - 1 <= nums.length <= 10
 - -10 <= nums[i] <= 10
 
-**Approach hint:** Sort the array first, then do the same include/skip backtracking as Subsets, but inside the "skip" loop over siblings, skip any element equal to the previous one at the same recursion depth to avoid regenerating the same subset.
-
 ---
 
 ### 8. Permutations II
@@ -4843,8 +4773,6 @@ Output: [[1,1,2,2],[1,2,1,2],[1,2,2,1],[2,1,1,2],[2,1,2,1],[2,2,1,1]]
 
 - 1 <= nums.length <= 8
 - -10 <= nums[i] <= 10
-
-**Approach hint:** Sort the array, use a used[] array, and at each recursive level skip a candidate value if it's equal to the previous candidate value in the same position AND the previous one hasn't been used yet (this is the standard "skip if same value and prev unused" duplicate-permutation guard).
 
 ---
 
@@ -4885,8 +4813,6 @@ Explanation: The second "B" would require reusing a cell already used for the fi
 - 1 <= board rows, cols <= 6
 - 1 <= word.length <= 15
 
-**Approach hint:** DFS/backtracking from every starting cell matching the first letter, marking cells visited temporarily (e.g. swap to a sentinel char) and un-marking on backtrack; prune immediately if the current cell's letter doesn't match the needed character.
-
 ---
 
 ### 10. Palindrome Partitioning
@@ -4911,8 +4837,6 @@ Output: [["a"]]
 
 - 1 <= s.length <= 16
 - s consists of lowercase English letters only.
-
-**Approach hint:** Backtracking over cut positions: at each starting index, try every possible end index for the next piece, only recurse further if that piece is a palindrome (checked via two-pointer or precomputed DP table).
 
 ```
 "aab"
@@ -4948,8 +4872,6 @@ Output: ["a","b","c"]
 - 0 <= digits.length <= 4
 - digits[i] is a digit from '2' to '9'.
 
-**Approach hint:** Backtracking that at recursion depth i picks one letter from the mapping of digits[i], appends it to the current path, recurses to depth i+1, and removes it afterward; base case is when the path length equals digits length.
-
 ---
 
 ### 12. Matchsticks to Square
@@ -4976,8 +4898,6 @@ Output: false
 - 1 <= matchsticks.length <= 15
 - 1 <= matchsticks[i] <= 10^8
 
-**Approach hint:** First check total sum divisible by 4 (side length = sum/4), then backtrack assigning each matchstick (sorted descending for better pruning) to one of 4 running side-sum buckets, backing off whenever a bucket's sum would exceed the target side length.
-
 ---
 
 ### 13. Partition to K Equal Sum Subsets
@@ -5003,8 +4923,6 @@ Output: false
 
 - 1 <= k <= nums.length <= 16
 - 1 <= nums[i] <= 10^4
-
-**Approach hint:** This is a generalization of Matchsticks to Square: verify total sum divisible by k, then backtrack filling k buckets with a target sum each, sorting descending and skipping duplicate/empty-bucket states to prune heavily.
 
 ---
 
@@ -5033,8 +4951,6 @@ Output: [["Q"]]
 **Constraints:**
 
 - 1 <= n <= 9
-
-**Approach hint:** Place one queen per row via backtracking, tracking occupied columns and the two diagonal directions (row-col and row+col) in sets for O(1) conflict checks, backtracking whenever no column is safe.
 
 ```
 n=4, placing row by row:
@@ -5066,8 +4982,6 @@ Output: 1
 
 - 1 <= n <= 9
 
-**Approach hint:** Identical backtracking to N Queens (row-by-row placement with column/diagonal conflict sets), but increment a counter at each complete placement instead of building string boards — saves memory since you don't materialize configurations.
-
 ---
 
 ### 16. Word Break II
@@ -5093,8 +5007,6 @@ Output: ["pine apple pen apple","pineapple pen apple","pine applepen apple"]
 - 1 <= s.length <= 20
 - 1 <= wordDict.length <= 1000
 - All dictionary words are non-empty and distinct.
-
-**Approach hint:** Backtracking with memoization — at each starting index, try every dictionary word as a prefix of the remaining suffix, recurse on the rest, and combine; cache the list of valid sentences for each start index so overlapping subproblems aren't recomputed (top-down DP over strings).
 
 ---
 
@@ -5129,8 +5041,6 @@ Explanation: A single land cell has all four sides exposed to water/boundary.
 - Grid dimensions roughly 1 to 100 in each direction.
 - Exactly one island exists, with no lakes inside it.
 - Cells are either 0 or 1.
-
-**Approach hint:** For every land cell, add 4 to the perimeter then subtract 1 for every adjacent (up/down/left/right) land cell — a single pass over the grid is enough, no traversal/BFS required.
 
 ---
 
@@ -5173,8 +5083,6 @@ Explanation: Four separate single-cell islands (diagonals don't count as connect
 - Grid dimensions roughly up to 300 x 300.
 - Each cell is '0' or '1'.
 
-**Approach hint:** Scan every cell; whenever an unvisited '1' is found, flood-fill (BFS or DFS) to mark the entire connected component as visited and increment the island count.
-
 ---
 
 ### 3. Verifying An Alien Dictionary
@@ -5201,8 +5109,6 @@ Explanation: Comparing "world" and "row", the letters diverge and "row" is not a
 
 - 1 to ~100 words, each up to ~20 characters.
 - `order` is a permutation of all 26 letters.
-
-**Approach hint:** Build a letter-to-rank map from `order`, then compare each adjacent pair of words letter by letter using those ranks (same idea as normal string comparison, just with a remapped alphabet); also handle the case where one word is a prefix of the previous one.
 
 ---
 
@@ -5234,8 +5140,6 @@ Output: 0
 - Grid dimensions up to roughly 50 x 50.
 - Values are 0 or 1.
 
-**Approach hint:** Same flood-fill traversal as Number of Islands, but have each DFS/BFS return the count of cells visited, and keep a running maximum.
-
 ---
 
 ### 5. Find the Town Judge
@@ -5264,8 +5168,6 @@ Explanation: 3 trusts 1, so 3 cannot be the judge, and no one else qualifies eit
 - 0 <= number of trust pairs <= ~10000.
 - No self-trust and no duplicate pairs.
 
-**Approach hint:** Track a net "score" per person: +1 to the trusted person, -1 to the truster; the judge is the unique person with score `n - 1` (trusted by everyone, trusts no one).
-
 ---
 
 ### 6. Clone Graph
@@ -5290,8 +5192,6 @@ Output: a new single node with value 1 and no neighbors
 
 - Number of nodes roughly 0 to 100.
 - Graph is connected, undirected, no repeated edges, no self-loops.
-
-**Approach hint:** DFS or BFS from the start node while keeping a hash map from original node to its clone, so each original node is cloned exactly once and its neighbor list is rebuilt using the map.
 
 ---
 
@@ -5327,8 +5227,6 @@ G # . .
 
 - Grid dimensions up to roughly 100 x 100.
 - Multiple gates may exist.
-
-**Approach hint:** Multi-source BFS — enqueue all gates at once with distance 0, then expand outward level by level so each room is first reached via its shortest path.
 
 ---
 
@@ -5367,8 +5265,6 @@ Explanation: The orange in the bottom-left corner is isolated by empty cells and
 - Grid dimensions up to roughly 10 x 10 typically, larger in stress tests.
 - Values are 0, 1, or 2.
 
-**Approach hint:** Multi-source BFS starting from all initially rotten oranges simultaneously; the number of BFS levels processed equals the minutes elapsed, and check at the end whether any fresh orange remains unreached.
-
 ---
 
 ### 9. Pacific Atlantic Water Flow
@@ -5399,8 +5295,6 @@ Explanation: The single cell touches both oceans trivially.
 
 - Matrix dimensions up to roughly 200 x 200.
 - Heights are non-negative integers.
-
-**Approach hint:** Reverse the flow — run a BFS/DFS from every border cell touching the Pacific, and separately from every border cell touching the Atlantic, moving to neighbors with height greater than or equal to the current cell; the answer is the intersection of the two reachable sets.
 
 ---
 
@@ -5435,8 +5329,6 @@ Output: [["X"]]
 
 - Board dimensions up to roughly 200 x 200.
 
-**Approach hint:** Run DFS/BFS from every 'O' on the border, marking all reachable 'O's as "safe"; afterward flip every remaining unmarked 'O' to 'X' since those are the enclosed ones.
-
 ---
 
 ### 11. Open The Lock
@@ -5462,8 +5354,6 @@ Explanation: Turning the last wheel from 0 to 9 (one step backward) reaches the 
 
 - Deadends list has up to ~500 unique 4-digit strings.
 - "0000" is never a deadend unless it's explicitly listed (which would make the answer -1).
-
-**Approach hint:** Model each 4-digit combination as a graph node with 8 possible neighbors (each of 4 wheels turned +1 or -1), then BFS from "0000" to the target while treating deadends as blocked/unvisitable nodes.
 
 ---
 
@@ -5492,8 +5382,6 @@ Explanation: Course 0 needs course 1 and course 1 needs course 0 — a cycle, so
 - 1 <= numCourses <= ~2000.
 - 0 <= number of prerequisite pairs <= ~5000.
 
-**Approach hint:** Build a directed graph and detect whether it contains a cycle, either via topological sort (Kahn's algorithm using in-degrees) or DFS with a "currently visiting" recursion-stack marker.
-
 ---
 
 ### 13. Course Schedule II
@@ -5520,8 +5408,6 @@ Explanation: A cycle makes any ordering impossible.
 
 - Similar bounds to Course Schedule I.
 
-**Approach hint:** Standard topological sort — Kahn's BFS algorithm (repeatedly remove nodes with in-degree 0) naturally produces a valid order and also detects cycles when fewer than `n` nodes get processed.
-
 ---
 
 ### 14. Graph Valid Tree
@@ -5547,8 +5433,6 @@ Explanation: The edge 1-3 creates a cycle with 1-2-3.
 
 - 1 <= n <= ~2000.
 - Edges are undirected and given without duplicates.
-
-**Approach hint:** A graph with n nodes is a tree exactly when it has n-1 edges and is fully connected with no cycles — use Union-Find (or BFS/DFS) to check both that exactly n-1 edges exist and that no edge connects two nodes already in the same component.
 
 ---
 
@@ -5577,8 +5461,6 @@ Explanation: 0 -> 1 -> 2 makes 0 a transitive prerequisite of 2.
 - n up to ~100, prerequisites and queries each up to a few thousand.
 - The prerequisite graph is guaranteed acyclic (a valid DAG).
 
-**Approach hint:** Precompute full transitive-closure reachability, either by running BFS/DFS from every node once, or by processing courses in topological order and OR-ing each node's reachable set into its dependents' sets.
-
 ---
 
 ### 16. Number of Connected Components In An Undirected Graph
@@ -5606,8 +5488,6 @@ Explanation: With no edges, every node is its own isolated component.
 - 1 <= n <= ~2000.
 - Edges given without duplicates or self-loops.
 
-**Approach hint:** Union-Find is the cleanest approach — union the two endpoints of every edge, then count the number of distinct root parents remaining (equivalently, DFS/BFS from any unvisited node and count how many traversals are needed to cover all nodes).
-
 ---
 
 ### 17. Redundant Connection
@@ -5633,8 +5513,6 @@ Explanation: Nodes 1-2-3-4 already form a cycle-free path; edge 1-4 is the one t
 **Constraints:**
 
 - 3 <= n <= ~1000, exactly n edges given.
-
-**Approach hint:** Process edges in order with Union-Find; the first edge whose two endpoints are already in the same connected component (i.e., union fails) is the redundant one.
 
 ---
 
@@ -5669,8 +5547,6 @@ Explanation: Same name but no shared email means these are two different people,
 
 - Up to ~1000 accounts, each with up to ~10 emails.
 
-**Approach hint:** Use Union-Find where each email is a node; union all emails within the same account, then group emails by their root parent and attach the corresponding account's name to each group.
-
 ---
 
 ### 19. Evaluate Division
@@ -5696,8 +5572,6 @@ Output: [0.5, 2.0]
 **Constraints:**
 
 - Up to a few hundred equations and queries; values are positive reals.
-
-**Approach hint:** Build a weighted directed graph where an edge a->b has weight (a/b) and b->a has weight (b/a), then answer each query with a DFS/BFS between the two variables multiplying edge weights along the path (or use weighted Union-Find for an O(1)-ish amortized version).
 
 ---
 
@@ -5726,8 +5600,6 @@ Explanation: Both node 3 and node 4 are "central enough" to give the same minima
 - 1 <= n <= ~20000.
 - The edges are guaranteed to form a valid tree.
 
-**Approach hint:** Repeatedly peel away leaf nodes (nodes with degree 1) layer by layer, similar to topological "onion peeling" — the last one or two nodes remaining are the tree's centroid(s), which are the minimum-height-tree roots.
-
 ---
 
 ### 21. Word Ladder
@@ -5753,8 +5625,6 @@ Explanation: "cog" is not in the word list, so it's unreachable as an endpoint.
 **Constraints:**
 
 - Word list has up to ~5000 words, all the same fixed length as beginWord/endWord, lowercase letters only.
-
-**Approach hint:** Treat every word in the list as a graph node connected to any other word differing by exactly one letter, then run BFS from beginWord — since BFS explores level by level, the first time endWord is reached gives the shortest transformation length (generating neighbors by trying every letter substitution at every position, rather than comparing against all words directly, keeps it efficient).
 
 ---
 
@@ -5792,8 +5662,6 @@ minimum possible effort is therefore 2.
 - Grid dimensions each range from 1 to 100.
 - Elevation values range from 0 to 10^6.
 
-**Approach hint:** Binary search on the answer combined with BFS/DFS reachability check, or more directly a Dijkstra-like priority-queue search where the "distance" to a cell is the minimum possible maximum-edge-weight to reach it.
-
 ---
 
 ### 2. Network Delay Time
@@ -5826,8 +5694,6 @@ Output: 1
 - 1 <= n <= 100
 - Edge weights (times) are positive integers.
 - No self-loops or duplicate directed edges.
-
-**Approach hint:** Dijkstra's shortest-path algorithm from node k using a min-heap; the answer is the maximum shortest distance among all nodes (or -1 if any node is unreachable).
 
 ---
 
@@ -5862,8 +5728,6 @@ Output: 18
 - 1 <= number of points <= 1000.
 - Coordinates roughly range from -10^6 to 10^6.
 
-**Approach hint:** Model every pair of points as a weighted edge (Manhattan distance) and build a Minimum Spanning Tree using Prim's algorithm (efficient with a min-heap for dense graphs) or Kruskal's algorithm with Union-Find.
-
 ---
 
 ### 4. Cheapest Flights Within K Stops
@@ -5894,8 +5758,6 @@ cheaper than the direct 500 flight.
 - 1 <= n <= 100
 - 0 <= k <= n - 1
 - Flight costs are positive integers.
-
-**Approach hint:** Bellman-Ford style relaxation limited to k+1 rounds (edges), or BFS/Dijkstra variant where state includes the number of stops used so far, since a plain shortest-path algorithm ignores the stop-count constraint.
 
 ---
 
@@ -5928,8 +5790,6 @@ is lexicographically larger, so it's not chosen.
 - 1 <= number of tickets <= 300.
 - All airports are given as three-character uppercase codes.
 - It is guaranteed that at least one valid itinerary exists using all tickets.
-
-**Approach hint:** Hierholzer's algorithm for finding an Eulerian path — greedily traverse edges in sorted order using a min-heap/sorted adjacency list per node, and build the route via post-order backtracking (append node to result after exhausting its outgoing edges, then reverse).
 
 ---
 
@@ -5965,8 +5825,6 @@ Output: 16
 - Grid is n x n with n between 1 and 50.
 - Elevation values are a permutation of 0 to n*n - 1 (typically).
 
-**Approach hint:** Dijkstra-like priority-queue search where the "cost" to reach a cell is the maximum elevation encountered along the path so far; alternatively binary search on t combined with BFS/DFS connectivity check.
-
 ---
 
 ### 7. Alien Dictionary
@@ -5997,8 +5855,6 @@ order, so the input is contradictory.
 - 1 <= number of words <= 100.
 - Words consist only of lowercase letters, total length up to 100.
 
-**Approach hint:** Build a directed graph of "comes before" character constraints by comparing each pair of adjacent words, then perform a topological sort (via DFS with cycle detection, or Kahn's BFS with in-degrees) to derive letter order.
-
 ---
 
 ### 8. Find Critical and Pseudo Critical Edges in Minimum Spanning Tree
@@ -6027,8 +5883,6 @@ form a valid MST, so none is strictly required, but all can appear in some MST.
 
 - 2 <= n <= 100
 - Edge weights are distinct or near-distinct integers, graph is connected.
-
-**Approach hint:** Compute the baseline MST weight (Kruskal's with Union-Find). For each edge: it's critical if excluding it forces a higher-cost MST (or disconnects the graph); it's pseudo-critical if forcing it into the MST first (union it before running Kruskal's on the rest) still achieves the baseline MST weight.
 
 ---
 
@@ -6062,8 +5916,6 @@ row ordering can satisfy all three conditions.
 - 2 <= k <= 400.
 - Each condition list has up to 10^4 pairs.
 
-**Approach hint:** Topologically sort the numbers 1..k independently according to row conditions and again according to column conditions (using Kahn's algorithm/DFS); if either topological sort is impossible due to a cycle, no matrix exists — otherwise place each number at (row rank, column rank).
-
 ---
 
 ### 10. Greatest Common Divisor Traversal
@@ -6094,8 +5946,6 @@ with either, so it's isolated.
 - Values are positive integers up to around 10^5.
 - 1 <= number of queries <= 10^5.
 
-**Approach hint:** Union-Find where instead of comparing every pair directly (too slow), you factor each number into its prime factors and union each index with a shared "prime" node — indices sharing any prime factor end up in the same component; answer queries by checking if both indices have the same root.
-
 ---
 
 ## 1-D Dynamic Programming (17)
@@ -6124,8 +5974,6 @@ Explanation: (1,1,1,1), (1,1,2), (1,2,1), (2,1,1), (2,2)
 
 - 1 <= n <= 45
 
-**Approach hint:** This is Fibonacci in disguise — `ways(i) = ways(i-1) + ways(i-2)`, computed bottom-up with two rolling variables.
-
 ---
 
 ### 2. Min Cost Climbing Stairs
@@ -6152,8 +6000,6 @@ Output: 6
 - 2 <= cost.length <= 1000
 - 0 <= cost[i] <= 999
 
-**Approach hint:** 1-D DP where `dp[i]` = cheapest cost to reach step `i`, using `dp[i] = cost[i] + min(dp[i-1], dp[i-2])`; answer is `min(dp[n-1], dp[n-2])`.
-
 ---
 
 ### 3. N-th Tribonacci Number
@@ -6179,8 +6025,6 @@ Explanation: Sequence: 0, 1, 1, 2, 4, 7, 13
 **Constraints:**
 
 - 0 <= n <= 37
-
-**Approach hint:** Keep three rolling variables and slide them forward each iteration — constant space, linear time.
 
 ---
 
@@ -6209,8 +6053,6 @@ Explanation: Rob houses 0, 2, 4: 2 + 9 + 1 = 12.
 - 1 <= nums.length <= 100
 - 0 <= nums[i] <= 400
 
-**Approach hint:** 1-D DP: `dp[i] = max(dp[i-1], dp[i-2] + nums[i])`; can be reduced to two rolling variables.
-
 ---
 
 ### 5. House Robber II
@@ -6236,8 +6078,6 @@ Explanation: Rob houses 0 and 2 (not circularly adjacent here): 1 + 3 = 4.
 **Constraints:**
 
 - 1 <= nums.length <= 100
-
-**Approach hint:** Run the linear House Robber DP twice — once excluding the last house, once excluding the first — and take the max of the two results.
 
 ---
 
@@ -6265,8 +6105,6 @@ Output: "bb"
 - 1 <= s.length <= 1000
 - s consists of letters (commonly lowercase)
 
-**Approach hint:** Expand-around-center for each index and each gap between indices (O(n²) time, O(1) space); alternatively a 2-D boolean DP table `dp[i][j]` = "is s[i..j] a palindrome" built from shorter palindromes outward.
-
 ---
 
 ### 7. Palindromic Substrings
@@ -6292,8 +6130,6 @@ Explanation: "a","a","a","aa","aa","aaa"
 **Constraints:**
 
 - 1 <= s.length <= 1000
-
-**Approach hint:** Same expand-around-center technique as Longest Palindromic Substring, but instead of tracking the longest, increment a counter every time a valid palindrome is found while expanding from each center.
 
 ---
 
@@ -6322,8 +6158,6 @@ Explanation: "BBF" (2,2,6), "VF" (22,6), "BZ" (2,26)
 - 1 <= s.length <= 100
 - s contains only digits '0'-'9'
 
-**Approach hint:** 1-D DP where `dp[i]` = number of ways to decode the first `i` characters, adding contributions from treating the last one digit and/or last two digits as a valid letter code.
-
 ---
 
 ### 9. Coin Change
@@ -6350,8 +6184,6 @@ Explanation: No combination of 2's can total an odd number like 3.
 
 - 1 <= coins.length <= 12
 - 0 <= amount <= 10,000
-
-**Approach hint:** Bottom-up 1-D DP over every amount from 0 to target: `dp[a] = min(dp[a - c] + 1)` for each coin `c <= a`, initialized to infinity except `dp[0] = 0`.
 
 ---
 
@@ -6380,8 +6212,6 @@ Explanation: Any subarray touching both negative numbers is blocked by the 0 bet
 - 1 <= nums.length <= 1000
 - -10 <= nums[i] <= 10
 
-**Approach hint:** Track both a running maximum and running minimum product ending at each index (since multiplying by a negative can flip a very negative product into the new maximum).
-
 ---
 
 ### 11. Word Break
@@ -6408,8 +6238,6 @@ Output: false
 - 1 <= s.length <= 300
 - 1 <= wordDict.length <= 1000
 
-**Approach hint:** 1-D boolean DP: `dp[i]` is true if some earlier valid break point `j` has `dp[j]` true and the substring from `j` to `i` is a dictionary word.
-
 ---
 
 ### 12. Longest Increasing Subsequence
@@ -6435,8 +6263,6 @@ Explanation: [0, 1, 2, 3]
 **Constraints:**
 
 - 1 <= nums.length <= 2500
-
-**Approach hint:** Classic O(n²) DP where `dp[i]` = length of the longest increasing subsequence ending at index `i`; can be optimized to O(n log n) using a patience-sorting style array with binary search.
 
 ---
 
@@ -6465,8 +6291,6 @@ Explanation: Total sum is 11 (odd), so it can never split evenly.
 - 1 <= nums.length <= 200
 - 1 <= nums[i] <= 100
 
-**Approach hint:** If the total sum is odd, immediately return false; otherwise this is a 0/1 subset-sum DP (boolean array) checking whether some subset sums to exactly half the total.
-
 ---
 
 ### 14. Combination Sum IV
@@ -6492,8 +6316,6 @@ Output: 0
 
 - 1 <= nums.length <= 200
 - 1 <= target <= 1000
-
-**Approach hint:** 1-D DP over target sums, `dp[t] = sum of dp[t - num]` for every num — since order matters here, the number loop must be the _inner_ loop (unlike Coin Change II).
 
 ---
 
@@ -6521,8 +6343,6 @@ Explanation: 4 + 9 = 13
 
 - 1 <= n <= 10,000
 
-**Approach hint:** 1-D DP: `dp[i] = 1 + min(dp[i - j*j])` over all `j` where `j*j <= i`, with `dp[0] = 0`.
-
 ---
 
 ### 16. Integer Break
@@ -6548,8 +6368,6 @@ Explanation: 3 + 3 + 4 = 10, and 3 * 3 * 4 = 36.
 **Constraints:**
 
 - 2 <= n <= 58
-
-**Approach hint:** 1-D DP: `dp[i] = max over j of max(j * (i - j), j * dp[i - j])`, trying every way to peel off a first piece `j`.
 
 ---
 
@@ -6578,8 +6396,6 @@ Explanation: With optimal play both players end with a total of -3.
 - 1 <= values.length <= 50,000
 - -1000 <= values[i] <= 1000
 
-**Approach hint:** DP from the end backward: `dp[i]` = the best score _difference_ (current player's take minus opponent's) achievable starting from pile `i`, trying takes of 1, 2, or 3 piles: `dp[i] = max over k in {1,2,3} of (sum of piles[i..i+k-1] - dp[i+k])`.
-
 ---
 
 ## 2-D Dynamic Programming (16)
@@ -6605,8 +6421,6 @@ Output: 6
 **Constraints:**
 
 - 1 <= m, n <= 100
-
-**Approach hint:** 2-D DP grid where `dp[i][j] = dp[i-1][j] + dp[i][j-1]`, with the first row and first column initialized to 1.
 
 DP table for the 3x3 example (rows/cols index the grid, each cell = number of ways to reach it):
 
@@ -6647,8 +6461,6 @@ Explanation: The robot's starting cell is itself blocked.
 - 1 <= rows, cols <= 100
 - grid values are 0 (open) or 1 (obstacle)
 
-**Approach hint:** Same accumulation DP as Unique Paths, but any obstacle cell is forced to `dp[i][j] = 0` regardless of what feeds into it.
-
 ---
 
 ### 3. Minimum Path Sum
@@ -6678,8 +6490,6 @@ Explanation: Path 1 -> 2 -> 3 -> 6 totals 12.
 
 - 1 <= rows, cols <= 200
 - 0 <= grid[i][j] <= 200
-
-**Approach hint:** 2-D DP: `dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1])`, with the first row/column filled by simple running sums.
 
 DP table for Example 1:
 
@@ -6716,8 +6526,6 @@ Explanation: No characters are shared at all.
 **Constraints:**
 
 - 1 <= text1.length, text2.length <= 1000
-
-**Approach hint:** 2-D DP over prefixes of both strings: if the current characters match, `dp[i][j] = dp[i-1][j-1] + 1`; otherwise `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.
 
 DP table for "abcde" vs "ace" (rows = "", a, b, c, d, e; columns = "", a, c, e):
 
@@ -6759,8 +6567,6 @@ Output: 5
 - 1 <= stones.length <= 30
 - 1 <= stones[i] <= 100
 
-**Approach hint:** This is equivalent to splitting the stones into two groups and minimizing the absolute difference of their sums — a subset-sum DP that finds the achievable subset total closest to half the overall sum.
-
 ---
 
 ### 6. Best Time to Buy And Sell Stock With Cooldown
@@ -6785,8 +6591,6 @@ Output: 0
 **Constraints:**
 
 - 1 <= prices.length <= 5000
-
-**Approach hint:** State-machine DP tracked per day across three states — "holding a share," "just sold (must cool down next day)," and "free to buy" — each state's DP value derived from the previous day's states.
 
 ---
 
@@ -6814,8 +6618,6 @@ Output: 0
 - 1 <= coins.length <= 300
 - 0 <= amount <= 5000
 
-**Approach hint:** Unbounded-knapsack style DP over amounts, but the _coin_ loop must be the outer loop and the _amount_ loop the inner loop, so that each combination is only counted once regardless of order.
-
 ---
 
 ### 8. Target Sum
@@ -6841,8 +6643,6 @@ Output: 1
 
 - 1 <= nums.length <= 20
 - 0 <= nums[i] <= 1000
-
-**Approach hint:** Reframe as subset-sum: if `P` is the sum of positively-signed numbers, `P - (total - P) = target`, so `P = (total + target) / 2`; then count subsets summing to `P` via DP.
 
 ---
 
@@ -6871,8 +6671,6 @@ Explanation: "fed" is s2 reversed, which breaks s2's required order.
 - 0 <= s1.length, s2.length <= 100
 - s3.length == s1.length + s2.length
 
-**Approach hint:** 2-D boolean DP: `dp[i][j]` = whether the first `i` characters of s1 combined with the first `j` characters of s2 can interleave to form the first `i+j` characters of s3, checking whether the next character comes validly from either source string.
-
 ---
 
 ### 10. Stone Game
@@ -6897,8 +6695,6 @@ Output: true
 
 - 2 <= piles.length <= 500
 - piles.length is even
-
-**Approach hint:** Interval DP: `dp[i][j]` = the best score difference (current mover's score minus opponent's) achievable over the subarray from `i` to `j`, built up from smaller intervals by comparing taking the left end vs. the right end.
 
 ---
 
@@ -6926,8 +6722,6 @@ Explanation: Alice takes the first two piles (1+2=3), raising M to 2; Bob then t
 
 - 1 <= piles.length <= 100
 
-**Approach hint:** Memoized recursion / DP over the state `(index, M)`, using suffix sums to compute "total remaining minus opponent's best response" for each possible `X`.
-
 ---
 
 ### 12. Edit Distance
@@ -6952,8 +6746,6 @@ Output: 5
 **Constraints:**
 
 - 0 <= word1.length, word2.length <= 500
-
-**Approach hint:** Classic 2-D DP over prefixes: if the current characters match, `dp[i][j] = dp[i-1][j-1]`; otherwise `dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])` (delete, insert, replace).
 
 DP table for "horse" -> "ros" (rows = "", h, o, r, s, e; columns = "", r, o, s):
 
@@ -6999,8 +6791,6 @@ Explanation: One longest path is 3 -> 4 -> 5 -> 6.
 
 - 1 <= m, n <= 200
 
-**Approach hint:** Depth-first search from every cell with memoization: `dp[i][j]` = the longest increasing path starting at that cell, computed as `1 + max(dp of any strictly-larger neighbor)`. Because values only increase along a path, there's no cycle, so memoized DFS behaves like DP over a DAG.
-
 ---
 
 ### 14. Distinct Subsequences
@@ -7025,8 +6815,6 @@ Output: 5
 **Constraints:**
 
 - 0 <= s.length, t.length <= 1000
-
-**Approach hint:** 2-D DP: `dp[i][j]` = number of ways the first `i` characters of `s` can form the first `j` characters of `t`. If the last characters match, add both the "use it" and "skip it" counts; otherwise only the "skip it" count carries over.
 
 ---
 
@@ -7053,8 +6841,6 @@ Explanation: Burst the "1" first (boundary * 1 * 5 = 5), then burst the "5" (bou
 
 - 1 <= nums.length <= 300
 - 0 <= nums[i] <= 100
-
-**Approach hint:** Think in reverse — for a subrange, decide which balloon is burst _last_ (not first). Interval DP `dp[l][r]` = max coins obtainable from bursting every balloon strictly between boundary balloons `l` and `r`, trying every possible "last burst" index `k` in between.
 
 ---
 
@@ -7090,8 +6876,6 @@ Output: false
 - 1 <= s.length <= 20, 1 <= p.length <= 20
 - p consists of lowercase letters, '.', and '*'
 
-**Approach hint:** 2-D DP: `dp[i][j]` = whether the first `i` characters of `s` match the first `j` characters of `p`. A `*` in the pattern is handled by considering both "match zero of the preceding element" and, if the preceding element matches the current text character, "match one more and stay on the same pattern position."
-
 ---
 
 ## Greedy (14)
@@ -7121,8 +6905,6 @@ Explanation: After the two $10 customers you're out of $5 bills, so you can't ma
 - 1 <= bills.length <= 10^5
 - bills[i] is one of 5, 10, or 20.
 
-**Approach hint:** Greedily track only counts of $5 and $10 bills on hand; when giving change, always prefer breaking a $10 before two $5s (to conserve the more flexible $5 bills for future customers).
-
 ---
 
 ### 2. Maximum Subarray
@@ -7149,8 +6931,6 @@ Explanation: All numbers are negative, so the best "subarray" is just the single
 
 - 1 <= nums.length <= 10^5
 - -10^4 <= nums[i] <= 10^4
-
-**Approach hint:** Kadane's algorithm — keep a running sum, resetting it to the current element whenever the running sum would drop below the current element (i.e., discard a negative running prefix), tracking the best sum seen so far.
 
 ```
 nums:      -2   1  -3   4  -1   2   1  -5   4
@@ -7193,8 +6973,6 @@ Explanation: All negative; best is the single largest element, and taking the "w
 - 1 <= nums.length <= 3*10^4
 - -3_10^4 <= nums[i] <= 3_10^4
 
-**Approach hint:** Compute the normal (non-wrapping) Kadane's maximum, and separately compute total sum minus the minimum subarray sum (Kadane's on negated array) to get the best wrap-around case; take the larger of the two, but if every element is negative, the wrap-around formula would incorrectly yield an empty subarray, so fall back to the non-wrapping answer in that case.
-
 ---
 
 ### 4. Longest Turbulent Subarray
@@ -7222,8 +7000,6 @@ Explanation: Every step goes strictly up with no alternation, so the best turbul
 - 1 <= arr.length <= 4*10^4
 - 0 <= arr[i] <= 10^9
 
-**Approach hint:** Sliding window / running counter — walk through the array tracking the current turbulent run length, extending it when the new comparison sign differs from the previous one (and resetting appropriately on equal adjacent values), updating a running maximum.
-
 ---
 
 ### 5. Jump Game
@@ -7250,8 +7026,6 @@ Explanation: You always land on index 3, whose value is 0, so you get stuck and 
 
 - 1 <= nums.length <= 10^4
 - 0 <= nums[i] <= 10^5
-
-**Approach hint:** Greedily track the farthest reachable index seen so far while scanning left to right; if at any position the current index exceeds the farthest reach, it's impossible, and if the farthest reach ever covers the last index, it's possible.
 
 ```
 index:   0   1   2   3   4
@@ -7285,8 +7059,6 @@ Output: 2
 - 1 <= nums.length <= 10^4
 - 0 <= nums[i] <= 1000
 - It is guaranteed you can always reach the last index.
-
-**Approach hint:** Greedy BFS-like "level" expansion — track the current jump's farthest boundary and the farthest reachable position seen while scanning; whenever you reach the current boundary, increment the jump count and update the boundary to the farthest reach found so far.
 
 ```
 nums:     2    3    1    1    4
@@ -7322,8 +7094,6 @@ Output: false
 - s[0] = s[s.length - 1] = '0'
 - 1 <= minJump <= maxJump < s.length
 
-**Approach hint:** This is really a reachability/BFS problem dressed as "greedy," best solved with a sliding-window count of reachable positions: maintain a running count of reachable indices within the last (maxJump - minJump + 1) window using a prefix-sum-like technique, marking each '0' position reachable if that count is positive, which keeps the whole scan O(n).
-
 ---
 
 ### 8. Gas Station
@@ -7351,8 +7121,6 @@ Explanation: Total gas (9) is less than total cost (10), so no starting point wo
 - n == gas.length == cost.length
 - 1 <= n <= 10^5
 - 0 <= gas[i], cost[i] <= 10^4
-
-**Approach hint:** If total gas is less than total cost, no answer exists; otherwise greedily scan once, tracking a running tank total, and whenever it goes negative, reset the candidate start to the next station (the previous stations are all provably unreachable-from starts) — the final candidate start is guaranteed to be the answer.
 
 ```
 station:  0   1   2   3   4
@@ -7391,8 +7159,6 @@ Explanation: 5 cards can't be split evenly into groups of 4.
 - 0 <= hand[i] <= 10^9
 - 1 <= W <= hand.length
 
-**Approach hint:** If the hand size isn't divisible by W, immediately fail; otherwise use a frequency count (and a sorted set of distinct values, or a min-heap), and greedily always start a new group from the current smallest remaining card, consuming one of each of the next W consecutive values.
-
 ---
 
 ### 10. Dota2 Senate
@@ -7419,8 +7185,6 @@ Explanation: R bans the first D; the second D then bans R; only Dire remains, so
 
 - 1 <= senate.length <= 10^4
 - senate consists only of characters 'R' and 'D'.
-
-**Approach hint:** Use two queues holding the indices of active R and D senators; repeatedly pop the earliest senator from each queue, have the one with the smaller index eliminate the other (removing the loser), and push the winner back onto the end of their queue with index bumped by n (to preserve relative turn order across rounds), continuing until one queue is empty.
 
 ---
 
@@ -7450,8 +7214,6 @@ Explanation: Every triplet has a value in some position that exceeds the target'
 - 1 <= target[i] <= 1000
 - Each triplet has exactly 3 positive integer values.
 
-**Approach hint:** Discard any triplet that has a coordinate strictly greater than the corresponding target coordinate (it can never help and would only overshoot); among the remaining "usable" triplets, check whether each of the three target coordinates is achieved (as a maximum) by at least one of them.
-
 ---
 
 ### 12. Partition Labels
@@ -7478,8 +7240,6 @@ Explanation: No letter repeats, so every character can be its own partition.
 
 - 1 <= s.length <= 500
 - s consists of lowercase English letters only.
-
-**Approach hint:** First record the last occurrence index of every character; then scan left to right maintaining the farthest "last occurrence" seen among characters encountered so far as the current segment's boundary, cutting a new partition whenever the current index reaches that boundary.
 
 ```
 s:            a  b  a  b  c  b  a  c  a
@@ -7521,8 +7281,6 @@ Explanation: Treating '*' as '(' turns the string into "(())", which is a valid 
 - 1 <= s.length <= 100
 - s consists only of '(', ')', and '*' characters.
 
-**Approach hint:** Greedily track a range [low, high] of possible counts of unmatched open parentheses as you scan left to right — decrement both bounds on ')', increment both on '(', and widen the range (high up, low down but floored at 0) on '*'; the string is valid if `high` never goes negative and `low` ends at exactly 0.
-
 ---
 
 ### 14. Candy
@@ -7549,8 +7307,6 @@ Explanation: Distribution [1, 2, 1]: the middle child gets more than the left (h
 
 - 1 <= ratings.length <= 2*10^4
 - 0 <= ratings[i] <= 2*10^4
-
-**Approach hint:** Two greedy left-to-right and right-to-left passes — first give everyone 1 candy and scan left to right, increasing a child's candy count if their rating beats the left neighbor's; then scan right to left similarly for the right neighbor, taking the max of the two passes' requirements at each position; sum the final per-child maximums.
 
 ```
 ratings:     1   0   2
@@ -7595,8 +7351,6 @@ Explanation: [2,4] ends before [7,10] begins — no overlap.
 - 0 <= number of intervals <= 10^4.
 - Start times are less than end times; times are non-negative integers.
 
-**Approach hint:** Sort intervals by start time, then scan through checking whether each interval's start is >= the previous interval's end.
-
 ---
 
 ### 2. Insert Interval
@@ -7630,8 +7384,6 @@ Explanation: [4,8] overlaps [3,5], [6,7], and [8,10], merging all into [3,10].
 - 0 <= number of intervals <= 10^4.
 - Intervals are sorted by start and mutually non-overlapping before insertion.
 
-**Approach hint:** Single linear scan in three phases — add all intervals ending strictly before the new one starts, merge all overlapping intervals into the new interval by expanding its bounds, then add all remaining intervals that start after the new one ends.
-
 ---
 
 ### 3. Merge Intervals
@@ -7664,8 +7416,6 @@ Explanation: Touching endpoints (4 meets 4) count as overlapping and merge.
 **Constraints:**
 
 - 1 <= number of intervals <= 10^4.
-
-**Approach hint:** Sort intervals by start time, then sweep through, extending the current merged interval's end whenever the next interval's start is <= the current merged end; otherwise start a new merged interval.
 
 ---
 
@@ -7702,8 +7452,6 @@ just one, remove the other two.
 
 - 1 <= number of intervals <= 10^5.
 
-**Approach hint:** Greedy interval scheduling — sort by end time, and greedily keep an interval only if its start is >= the end of the last kept interval, counting the rest as removals.
-
 ---
 
 ### 5. Meeting Rooms II
@@ -7736,8 +7484,6 @@ Explanation: The two meetings don't overlap at all, so one room suffices.
 
 - 0 <= number of intervals <= 10^4.
 
-**Approach hint:** Sort start times and end times separately, then use a two-pointer sweep (or a min-heap of active end times) tracking how many meetings are simultaneously in progress, keeping the maximum count seen.
-
 ---
 
 ### 6. Meeting Rooms III
@@ -7766,8 +7512,6 @@ Output: 1
 - 1 <= n <= 100.
 - 1 <= number of meetings <= 10^5.
 - No two input meetings share the exact same start time in some variants, but general overlaps are allowed.
-
-**Approach hint:** Simulate with two min-heaps: one of free room numbers, and one of (end time, room number) for occupied rooms — process meetings sorted by start time, freeing up rooms whose meetings have ended by the current start time, delaying meetings when no room is free by jumping the clock to the earliest room-free time, and tallying a per-room meeting count.
 
 ---
 
@@ -7806,8 +7550,6 @@ Explanation: Query 19 falls in none of the intervals, so its answer is -1.
 - 1 <= number of intervals <= 1.5 * 10^5.
 - 1 <= number of queries <= 1.5 * 10^5.
 
-**Approach hint:** Sort intervals by start and queries by value; sweep queries in increasing order, pushing all intervals whose start is <= the current query into a min-heap keyed by interval size, popping any intervals from the heap whose end is already less than the current query (no longer valid), and the heap's top gives the smallest valid interval size.
-
 ---
 
 ## Math & Geometry (13)
@@ -7834,8 +7576,6 @@ Output: "ZY"
 
 - 1 <= columnNumber <= ~2^31 - 1.
 
-**Approach hint:** Repeatedly take `(columnNumber - 1) % 26` to get the current letter (subtracting 1 handles the lack of a zero digit), prepend the corresponding letter, then set `columnNumber = (columnNumber - 1) / 26` and repeat until columnNumber reaches 0.
-
 ---
 
 ### 2. Insert Greatest Common Divisors in Linked List
@@ -7861,8 +7601,6 @@ Explanation: A single node has no adjacent pair, so nothing is inserted.
 **Constraints:**
 
 - Number of nodes up to roughly 5000; node values positive integers up to ~1000.
-
-**Approach hint:** Walk the list one node at a time, and between each current node and its next node, splice in a new node holding `gcd(current.val, next.val)` (computed via the Euclidean algorithm), then advance past both the original and inserted node.
 
 ---
 
@@ -7896,8 +7634,6 @@ Explanation: No non-empty string can generate both by repetition.
 **Constraints:**
 
 - String lengths up to roughly 1000, uppercase letters only.
-
-**Approach hint:** A quick necessary-and-sufficient check is that `str1 + str2` must equal `str2 + str1`; if that holds, the answer is the prefix of length `gcd(len(str1), len(str2))`, otherwise no common divisor string exists.
 
 ---
 
@@ -7937,8 +7673,6 @@ Output: [[3,1],[4,2]]
 - 1 <= n <= ~20 (matrix is square).
 - Values are typical bounded integers.
 
-**Approach hint:** Transpose the matrix (swap element [i][j] with [j][i]) and then reverse each row in place — the combination produces a 90-degree clockwise rotation without needing extra matrix storage.
-
 ---
 
 ### 5. Transpose Matrix
@@ -7974,8 +7708,6 @@ Output: [[1,3],[2,4]]
 **Constraints:**
 
 - Matrix rows/columns each up to roughly 1000, need not be square.
-
-**Approach hint:** Create a new matrix with swapped dimensions and set `result[j][i] = original[i][j]` for every cell — a direct index-swap copy, no in-place trick needed since it's usually not square.
 
 ---
 
@@ -8014,8 +7746,6 @@ Output: [1,2,3,4,8,12,11,10,9,5,6,7]
 
 - Matrix dimensions up to roughly 10 x 10, need not be square.
 
-**Approach hint:** Maintain four shrinking boundaries (top, bottom, left, right); traverse along the current top row, right column, bottom row, and left column in order, tightening each boundary inward after traversing it, and stop once the boundaries cross.
-
 ---
 
 ### 7. Happy Number
@@ -8041,8 +7771,6 @@ Explanation: The digit-square-sum sequence from 2 enters a repeating cycle that 
 **Constraints:**
 
 - 1 <= n <= ~2^31 - 1.
-
-**Approach hint:** Use Floyd's cycle-detection (slow/fast pointer) or a hash set of previously seen values to detect whether the sequence of digit-square sums starts repeating before it reaches 1 — a repeat means it's not happy.
 
 ---
 
@@ -8074,8 +7802,6 @@ Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]]
 
 - Matrix dimensions up to roughly 200 x 200.
 
-**Approach hint:** Use the first row and first column of the matrix itself as marker storage for which rows/columns need zeroing (tracking separately whether the first row/column themselves originally contained a zero), then make a second pass applying the zeros — this avoids allocating a separate visited structure.
-
 ---
 
 ### 9. Plus One
@@ -8101,8 +7827,6 @@ Explanation: Adding one causes a carry all the way through, requiring an extra l
 
 - 1 <= number of digits <= ~100.
 - No leading zeros in the input except for the number 0 itself.
-
-**Approach hint:** Start from the last digit and add 1 with carry propagation, similar to elementary addition; if a carry remains after processing the first digit, prepend a new leading 1 to the array.
 
 ---
 
@@ -8130,8 +7854,6 @@ Explanation: A negative exponent means take the reciprocal of x raised to the po
 - -100.0 < x < 100.0.
 - n can range roughly from -2^31 to 2^31 - 1.
 
-**Approach hint:** Use fast (binary) exponentiation — recursively or iteratively square the base and halve the exponent each step (`x^n = (x^(n/2))^2`, adjusting for odd exponents), reducing the work from O(n) multiplications to O(log n); handle negative n by inverting x first.
-
 ---
 
 ### 11. Multiply Strings
@@ -8156,8 +7878,6 @@ Output: "56088"
 
 - Each string length up to roughly 200 digits.
 - No leading zeros except the number "0" itself; digits only.
-
-**Approach hint:** Simulate grade-school long multiplication using an integer array sized `len(num1) + len(num2)` to accumulate partial products at the correct digit positions (multiplying digit i of num1 by digit j of num2 contributes to position i+j), then handle carries and strip leading zeros at the end.
 
 ---
 
@@ -8184,8 +7904,6 @@ Output: 0
 
 - Up to ~1000-3000 add/query operations; coordinates bounded (e.g., 0 to ~1000).
 - Duplicate points are allowed and each counts separately.
-
-**Approach hint:** Keep a frequency count of every added point in a hash map; for a query point (x, y), look for existing points sharing the same x (potential vertical partners at (x, y2)) and, for each such y2, check whether the two horizontal corners (x + d, y) and (x + d, y2) or (x - d, y) and (x - d, y2) (where d = y2 - y) also exist, multiplying their frequencies to count all matching squares.
 
 ---
 
@@ -8221,8 +7939,6 @@ Explanation: M=1000, CM=900 (subtractive), XC=90 (subtractive), IV=4 (subtractiv
 - 1 <= length of s <= ~15.
 - s is guaranteed to represent a valid Roman numeral within the range 1 to 3999.
 
-**Approach hint:** Scan left to right, mapping each symbol to its value; whenever the current symbol's value is less than the value of the symbol immediately following it, subtract it instead of adding it (this single rule naturally handles all the subtractive cases like IV, IX, XL, XC, CD, CM).
-
 ## Bit Manipulation (10)
 
 ### 1. Single Number
@@ -8247,8 +7963,6 @@ Output: 1
 
 - 1 <= array length <= ~30000 (odd length since exactly one element is unpaired).
 - Values fit comfortably in a 32-bit signed integer.
-
-**Approach hint:** XOR every element together — matching pairs cancel out to 0 since `x ^ x = 0`, leaving only the unique element.
 
 ---
 
@@ -8275,8 +7989,6 @@ Output: 2
 - Values fit within standard 32-bit signed integer range.
 - Inputs may be negative.
 
-**Approach hint:** Use `XOR` to compute the sum of bits ignoring carry, and `AND` shifted left by 1 to compute the carry, then repeat combining these two results until there is no carry left (careful bit-masking is needed in languages without native fixed-width signed overflow behavior).
-
 ---
 
 ### 3. Number of 1 Bits
@@ -8300,8 +8012,6 @@ Output: 1
 **Constraints:**
 
 - n is treated as a 32-bit unsigned integer.
-
-**Approach hint:** Repeatedly clear the lowest set bit using `n & (n - 1)` and count how many times this can be done until n becomes 0 — this loop runs once per set bit rather than once per bit position.
 
 ---
 
@@ -8335,8 +8045,6 @@ Explanation: Reversed digits would be 2147483651, which exceeds the max 32-bit s
 
 - x fits within a signed 32-bit integer (roughly -2^31 to 2^31 - 1).
 
-**Approach hint:** Repeatedly pop the last digit off using modulo/division and build the reversed number digit by digit, checking before each multiply-and-add step whether the running result would overflow the 32-bit signed range.
-
 ---
 
 ### 5. Counting Bits
@@ -8362,8 +8070,6 @@ Explanation: 3 = 011 (2 bits), 4 = 100 (1 bit), 5 = 101 (2 bits).
 **Constraints:**
 
 - 0 <= n <= ~100000.
-
-**Approach hint:** Use dynamic programming: the bit count of `i` equals the bit count of `i >> 1` (i.e., `i` with its lowest bit dropped) plus whatever `i`'s lowest bit is (`i & 1`), letting you fill the whole answer array in one linear pass.
 
 ---
 
@@ -8391,8 +8097,6 @@ Explanation: Any AND involving 0 is 0.
 
 - 0 <= m <= n <= 2^31 - 1.
 
-**Approach hint:** As soon as m and n differ, at least one number in between will flip any differing lower bit to 0 eventually, so the answer is just the common binary prefix of m and n — repeatedly right-shift both numbers until they're equal, then shift the result back left by the same amount.
-
 ---
 
 ### 7. Add Binary
@@ -8416,8 +8120,6 @@ Output: "10101"
 **Constraints:**
 
 - Each string has length up to roughly 10000 and contains only '0' and '1' characters, with no leading zeros (except the string "0" itself).
-
-**Approach hint:** Simulate elementary-school binary addition from the rightmost digit leftward, tracking a carry bit at each step, and prepend a leading '1' at the end if a carry remains after the last column.
 
 ---
 
@@ -8446,8 +8148,6 @@ Explanation: [7, 15] works (7 & 15 = 7); the bit positions already set in x=7 mu
 - 1 <= n <= ~10^8.
 - 0 <= x <= ~10^8.
 
-**Approach hint:** Every element must retain all bits already set in x, so treat x's 1-bits as "locked"; take the binary representation of (n - 1) and slot its bits, from least significant upward, into the positions where x currently has 0-bits, then OR that result with x to get the final answer.
-
 ---
 
 ### 9. Reverse Bits
@@ -8471,8 +8171,6 @@ Output: 10000000000000000000000000000000 (binary), i.e. 2147483648 in decimal
 **Constraints:**
 
 - Input and output are treated as 32-bit unsigned integers.
-
-**Approach hint:** Iterate through all 32 bit positions, at each step shifting the result left and OR-ing in the current lowest bit of n, while shifting n right — effectively building the answer bit by bit in reverse order.
 
 ---
 
@@ -8500,6 +8198,5 @@ Explanation: n = 2 (array length), so the full range is [0,2], and 2 is missing.
 
 - Array length n roughly 0 to 10000, all values distinct and within [0, n].
 
-**Approach hint:** XOR every index 0..n together with every array value — matching pairs cancel out, leaving exactly the missing number (alternatively, subtract the array's sum from the expected sum n*(n+1)/2).
 
 ---
